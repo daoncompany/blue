@@ -505,10 +505,9 @@ h1,h2:not(.vh){--gl:var(--ink);--gh:#7C93C9;background:linear-gradient(100deg,va
 .hq-slide.prev{z-index:1;opacity:1;visibility:visible}
 .hq-slide.on{z-index:2;opacity:1;visibility:visible;transition:opacity 1s ease}
 .hq-slide picture,.hq-slide img{display:block;width:100%;height:100%;object-fit:cover}
-.hq-slide:first-child img{object-position:50% 0}
 .hq-slide.on img,.hq-slide.prev img{animation:hqPush 8.4s cubic-bezier(.32,.2,.5,1) both}
 .hq:not(.run) .hq-slide.on img{animation-play-state:paused}
-@keyframes hqPush{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+@keyframes hqPush{from{transform:scale(1)}to{transform:scale(1.03)}}
 .hq-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding-bottom:12px}
 .hq-way{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:18px;min-height:48px;padding:0 16px 0 20px;border:0;border-radius:24px;background:var(--accent);font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;transition:background .2s}
 .hq-way svg{width:16px;height:16px;transition:transform .2s}
@@ -533,8 +532,8 @@ h1,h2:not(.vh){--gl:var(--ink);--gh:#7C93C9;background:linear-gradient(100deg,va
 .store .st li:nth-child(1){--lit:.15s}.store .st li:nth-child(2){--lit:.5s}.store .st li:nth-child(3){--lit:.85s}.store .st li:nth-child(4){--lit:1.2s}
 .js .store .st.in strong{animation:stLit 1.1s ease var(--lit,0s) both}
 @keyframes stLit{0%{color:#B4BAC8;text-shadow:0 0 0 rgba(46,67,114,0)}28%{color:#6F86C4;text-shadow:0 0 18px rgba(46,67,114,.35)}100%{color:var(--accent);text-shadow:0 0 18px rgba(46,67,114,0)}}
-@media (min-width:600px){.hq-frame{aspect-ratio:16/9}}
-@media (min-width:1024px){.hq{margin-top:28px}.hq-frame{aspect-ratio:auto;height:clamp(480px,42vw,720px)}.store .st{margin-top:24px}}
+@media (min-width:600px){.hq-frame{aspect-ratio:3/2}}
+@media (min-width:1024px){.hq{--hw:min(1200px,calc(100vw - 80px));width:var(--hw);margin:28px 0 0 calc((100% - var(--hw)) / 2)}.hq-frame{margin-inline:0}.hq-bar{padding:0 16px 16px}.store .st{margin-top:24px}}
 /* 오시는 길 창 */
 html:has(.wayd[open]){overflow:hidden}
 .wayd{border:0;padding:0;margin:0;inset:auto 0 0;width:100%;max-width:none;max-height:calc(100dvh - 40px);border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 -12px 40px rgba(24,25,27,.18)}
@@ -563,6 +562,15 @@ html:has(.wayd[open]){overflow:hidden}
 @media (min-width:600px){.wayd{inset:0;margin:auto;width:min(480px,100% - 48px);height:fit-content;max-height:calc(100dvh - 64px);border-radius:12px;box-shadow:0 24px 64px rgba(24,25,27,.3)}.wayd[open]{animation:wayPop .28s cubic-bezier(.22,.9,.3,1)}.way-grip{display:none}.way-head{padding-top:14px}}
 
 
+
+/* v7c: 실제 고객 카톡 섹션, 같은 배경끼리 붙는 곳에 구분선 */
+.case,.expert{border-top:1px solid var(--line)}
+.case-list{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:12px;margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.case-list li{scroll-snap-align:start}
+.case-list .phx{aspect-ratio:9/16;height:auto;font-size:14px}
+.case .btn{width:100%;max-width:360px;margin-top:28px}
+@media (min-width:768px){.case-list{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;gap:20px}}
+@media (min-width:1024px){.case-list{margin-top:44px;gap:28px}.case .btn{width:auto;padding:0 36px}}
 /* ===== v6s: 애니메이션 (움직임 줄이기 설정 시 아래 reduce 규칙이 모두 끔) ===== */
 .intro{display:none}
 .js:not(.no-intro) .intro{display:grid;position:fixed;inset:0;z-index:200;place-items:center;background:var(--bg);animation:introOut .55s ease 1.75s forwards;cursor:pointer}
@@ -630,7 +638,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="hd">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="더블루 THE BLUE 처음으로"><img src="img/logo-mark.png" width="62" height="49" alt=""><span class="wm" translate="no">THE BLUE</span></a>
-    <nav aria-label="주요 메뉴"><a href="#items">품목</a><a href="#cond">매입 상태</a><a href="#detail">매입 순서</a><a href="#reviews">후기</a><a href="#expert">감정사</a><a href="#store">매장</a></nav>
+    <nav aria-label="주요 메뉴"><a href="#items">품목</a><a href="#cond">매입 상태</a><a href="#detail">매입 순서</a><a href="#expert">감정사</a><a href="#reviews">후기</a><a href="#store">매장</a></nav>
     <a class="hd-tel" href="tel:0234468964" aria-label="전화 상담 02-3446-8964"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><span class="num">02-3446-8964</span></a>
     <a class="btn btn-kakao hd-btn" data-kakao="header" href="#"><svg class="kk" aria-hidden="true"><use href="#i-kakao"/></svg>카톡 상담</a>
   </div>
@@ -692,72 +700,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="sec rev" id="reviews" aria-labelledby="rv-t">
+<!-- 실제 고객 카톡 캡처(이름·연락처 가림, 고객 동의)로 교체 -->
+<section class="sec case" id="case" aria-labelledby="cs-t">
   <div class="wrap">
-    <h2 id="rv-t">거래하신 분들의 후기</h2>
-    <!-- 임시 후기: 실서버(bluejewelrysalon.com) 후기 20건을 2026-12-23 옮겨 옴. 나중에 교체 -->
-    <p class="sub">거래를 마친 고객님이 남긴 후기예요.</p>
-    <div class="feed rv" role="region" aria-label="고객 후기 20건, 새 후기가 아래에서 차례로 올라옴" tabindex="0">
-      <ul class="talk">
-        <li><span class="av" aria-hidden="true">제</span><div><small>제OO 고객님 · 까르띠에 러브링</small><p>까르띠에 러브링 매입 상담 받았습니다. 처음 방문했지만 전혀 어색하지 않고 편안했습니다. 전체적으로 매우 만족스러운 경험이었습니다.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">채</span><div><small>채OO 고객님 · 중고 명품 주얼리</small><p>급하게 현금이 필요해서 중고 명품 주얼리를 가져갔습니다. 처음부터 끝까지 세심하게 챙겨 주셔서 감사했습니다. 제품 확인 과정이 세심해서 신뢰가 갔습니다. 강력 추천드려요.</p></div></li>
-        <li><span class="av" aria-hidden="true">정</span><div><small>정OO 고객님 · 명품 브랜드 주얼리</small><p>오랫동안 보관하던 제품을 편리하게 정리할 수 있어서 좋았습니다. 다시 방문하고 싶을 정도로 만족스러운 응대였습니다. 다음 거래도 여기서 진행하고 싶네요.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">한</span><div><small>한OO 고객님 · 다이아몬드 제품</small><p>서랍 속에 있던 다이아몬드 제품 정리했어요. 좋은 분위기에서 편안하게 거래를 진행했습니다. 상담이 친절하고 편안해서 좋은 경험이었습니다.</p></div></li>
-        <li><span class="av" aria-hidden="true">권</span><div><small>권OO 고객님 · 다이아 귀걸이</small><p>판매 절차가 복잡하지 않아 누구나 편하게 이용할 수 있을 것 같습니다. 다이아 귀걸이 팔 곳을 찾다가 방문하게 됐습니다. 다시 방문하고 싶을 정도로 만족스러운 응대였습니다. 친절함 최고입니다.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">김</span><div><small>김OO 고객님 · 다이아몬드 반지</small><p>제품 상태를 자세히 확인해 주셔서 안심할 수 있었습니다. 다이아몬드 반지 팔 곳을 찾다가 방문하게 됐습니다.</p></div></li>
-        <li><span class="av" aria-hidden="true">옥</span><div><small>옥OO 고객님 · 오메가 씨마스터</small><p>제품을 정확하게 확인하고 설명해 주셔서 믿음이 갔습니다. 오메가 씨마스터 팔 곳을 찾다가 방문하게 됐습니다. 상담이 군더더기 없이 깔끔해서 마음에 들었습니다.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">조</span><div><small>조OO 고객님 · 까르띠에 시계</small><p>제품에 대한 궁금증을 충분히 해결할 수 있었습니다. 선물 받았던 까르띠에 시계를 팔기로 마음먹고 방문했습니다. 오랜 시간 보관했던 제품을 깔끔하게 정리할 수 있었습니다. 또 올게요.</p></div></li>
-        <li><span class="av" aria-hidden="true">송</span><div><small>송OO 고객님 · 불가리 반지</small><p>판매를 고민하고 있었는데 상담받고 편하게 결정할 수 있었습니다. 몇 군데 알아보다가 여기서 불가리 반지를 팔았어요. 다음에도 판매할 제품이 있으면 다시 이용하고 싶습니다.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">편</span><div><small>편OO 고객님 · 까르띠에 시계</small><p>다이아몬드 주얼리도 꼼꼼하게 살펴봐 주셔서 좋았습니다. 몇 군데 알아보다가 여기서 까르띠에 시계를 팔았어요. 다음에 판매할 제품이 생기면 다시 이용할 생각입니다.</p></div></li>
-        <li><span class="av" aria-hidden="true">진</span><div><small>진OO 고객님 · 불가리 반지</small><p>선물 받았던 불가리 반지를 팔기로 마음먹고 방문했습니다. 믿음직한 설명과 편안한 상담 분위기가 인상적이었습니다. 제품 확인 과정이 세심해서 신뢰가 갔습니다. 또 올게요.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">표</span><div><small>표OO 고객님 · 다이아몬드 제품</small><p>다이아몬드 제품 팔 곳을 찾다가 방문하게 됐습니다. 처음 생각했던 것보다 훨씬 간편하게 진행되었습니다.</p></div></li>
-        <li><span class="av" aria-hidden="true">양</span><div><small>양OO 고객님 · 불가리 세르펜티 목걸이</small><p>전화로 불가리 세르펜티 목걸이 문의 먼저 드리고 방문했어요. 제품 확인부터 안내까지 세심하게 신경 써 주셨습니다. 주변에도 추천하고 싶은 곳입니다.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">공</span><div><small>공OO 고객님 · 바쉐론 콘스탄틴 시계</small><p>전화로 바쉐론 콘스탄틴 시계 문의 먼저 드리고 방문했어요. 빠른 상담과 친절한 응대 모두 마음에 들었습니다. 친절하면서도 전문적인 응대가 인상 깊었습니다.</p></div></li>
-        <li><span class="av" aria-hidden="true">하</span><div><small>하OO 고객님 · 오메가 시계</small><p>제품 상태를 상세하게 확인하고 안내해 주셔서 좋았습니다. 급하게 현금이 필요해서 오메가 시계를 가져갔습니다. 또 올게요.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">소</span><div><small>소OO 고객님 · 골드 체인 목걸이</small><p>제품을 꼼꼼히 살펴봐 주시는 점이 마음에 들었습니다. 오래전에 산 골드 체인 목걸이를 처음으로 팔아 봤습니다. 친절하면서도 전문적인 응대가 인상 깊었습니다. 기분 좋게 거래를 마무리했습니다.</p></div></li>
-        <li><span class="av" aria-hidden="true">정</span><div><small>정OO 고객님 · 오메가 시계</small><p>친절한 응대 덕분에 기분 좋게 상담을 마쳤습니다. 집에 두기만 하던 오메가 시계를 정리하려고 찾아갔어요. 불필요한 절차가 없어서 편리하게 이용했습니다. 다음에도 판매할 제품이 있으면 다시 이용하고 싶습니다.</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">염</span><div><small>염OO 고객님 · 롤렉스 시계</small><p>판매하는 입장에서 필요한 내용을 잘 설명해 주셨습니다. 친절한 상담에 다시 한번 감사드립니다.</p></div></li>
-        <li><span class="av" aria-hidden="true">장</span><div><small>장OO 고객님 · 롤렉스 데이저스트</small><p>서랍 속에 있던 롤렉스 데이저스트 정리했어요. 궁금한 부분을 친절하게 설명해 주셔서 감사했습니다. 제품 상태를 자세히 확인해 주셔서 안심할 수 있었습니다. 추천합니다!</p></div></li>
-        <li class="r"><span class="av" aria-hidden="true">나</span><div><small>나OO 고객님 · 다이아몬드 제품</small><p>오래전에 산 다이아몬드 제품을 처음으로 팔아 봤습니다. 친절한 상담 덕분에 걱정 없이 판매할 수 있었습니다. 제품 확인 과정부터 마지막 안내까지 꼼꼼했습니다. 만족합니다.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 예시값: 고객 동의 받은 실제 매입 내역으로 교체 -->
-<section class="sec deals" id="deals" aria-labelledby="dl-t">
-  <div class="wrap">
-    <h2 id="dl-t"><span class="live" aria-hidden="true"></span>최근 매입 완료</h2>
-    <p class="sub">고객님 동의를 받은 거래만 올려요. <i class="ex">예시</i></p>
-    <div class="deal-in">
-      <!-- 예시값: 매입 내역 40건은 아래 스크립트 DEALS 목록에 있어요. 사진은 영역만 잡아 둠 -->
-      <div class="deal-top rv" aria-live="polite"><div class="dimg"><span class="phx" data-cat="명품 시계">사진 영역</span></div><div class="dtx"><span>명품 시계</span><b>까르띠에 탱크 머스트 라지</b><strong class="num">412<small>만원</small></strong><em>매입 완료</em></div></div>
-      <div class="deal-win rv"><ul class="deal-list"></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec expert" id="expert" aria-labelledby="ex-t">
-  <div class="wrap">
-    <h2 id="ex-t">감정과 매입은<br>GIA 감정사가 직접 합니다</h2>
-    <p class="why">더블루는 주얼리를 직접 판매하는 매장이에요. <span class=nw>되팔 시세를</span> 알기 때문에 매입가를 정확하게 <span class=nw>안내할 수 있어요.</span></p>
-    <blockquote class="quote rv"><p>“고객님이 보유하신 다이아몬드 및 귀금속을 감정사가 정확하고 빠르게 감정하여 최상의 결과를 드리겠습니다.”</p><cite>더블루 회사소개 중</cite></blockquote>
-    <div class="mat rv">
-      <ul class="gia stg">
-        <li><img src="img/gia-2.webp" width="308" height="236" alt="GIA Graduate Gemologist 수료증" loading="lazy"><b>Graduate Gemologist</b></li>
-        <li><img src="img/gia-3.webp" width="308" height="236" alt="GIA Graduate Diamonds 수료증" loading="lazy"><b>Graduate Diamonds</b></li>
-        <li><img src="img/gia-1.webp" width="308" height="236" alt="GIA Graduate Colored Stones 수료증" loading="lazy"><b>Graduate Colored Stones</b></li>
-      </ul>
-    </div>
-    <ul class="facts rv stg">
-      <li><strong class="num">1985</strong><span>압구정 신사동 매장</span></li>
-      <li><strong class="num">3과정</strong><span>GIA 뉴욕 수료</span></li>
-      <li><strong class="num">18년</strong><span>감정사 감정 경력</span></li>
-      <li><strong class="num">30분</strong><span>사진 예상가 안내</span></li>
+    <h2 id="cs-t">실제 고객님 제품 매입시<br>나눈 카톡입니다</h2>
+    <ul class="case-list rv stg">
+      <li><span class="phx">카톡 캡처 1</span></li>
+      <li><span class="phx">카톡 캡처 2</span></li>
+      <li><span class="phx">카톡 캡처 3</span></li>
     </ul>
+    <a class="btn btn-kakao" data-kakao="case" href="#"><svg class="kk" aria-hidden="true"><use href="#i-kakao"/></svg>카톡으로 사진 보내기</a>
   </div>
 </section>
-
 
 <section class="sec detail" id="detail" aria-labelledby="dt-t">
   <div class="wrap">
@@ -802,20 +756,69 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-
-
-<section class="sec sell" id="sell" aria-labelledby="sl-t">
+<section class="sec expert" id="expert" aria-labelledby="ex-t">
   <div class="wrap">
-    <h2 id="sl-t">편하신 방법으로<br>파시면 돼요</h2>
-    <div class="sell-in rv">
-      <div class="way way-photo"><img src="img/store_white_1200.webp" srcset="img/store_white_800.webp 800w, img/store_white_1200.webp 1200w, img/store_white_1800.webp 1800w" sizes="100vw" width="2184" height="1092" alt="" loading="lazy"><div><h3>매장 방문</h3><em>당일 정산</em><ul><li>압구정 신사동 매장</li><li>감정사가 고객님 앞에서 실물 확인</li><li>그 자리에서 현금 또는 계좌이체</li></ul><a class="more" href="#store" data-way-open>오시는 길<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div>
-      <div class="way"><div><h3>택배 매입</h3><em>도착 당일 감정</em><ul><li>전국 어디서나</li><li>안전 포장 방법 안내</li><li>감정을 마치면 바로 정산</li></ul><a class="more" data-kakao="ways" href="#">카톡으로 접수하기<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div>
+    <h2 id="ex-t">감정과 매입은<br>GIA 감정사가 직접 합니다</h2>
+    <p class="why">더블루는 주얼리를 직접 판매하는 매장이에요. <span class=nw>되팔 시세를</span> 알기 때문에 매입가를 정확하게 <span class=nw>안내할 수 있어요.</span></p>
+    <blockquote class="quote rv"><p>“고객님이 보유하신 다이아몬드 및 귀금속을 감정사가 정확하고 빠르게 감정하여 최상의 결과를 드리겠습니다.”</p><cite>더블루 회사소개 중</cite></blockquote>
+    <div class="mat rv">
+      <ul class="gia stg">
+        <li><img src="img/gia-2.webp" width="308" height="236" alt="GIA Graduate Gemologist 수료증" loading="lazy"><b>Graduate Gemologist</b></li>
+        <li><img src="img/gia-3.webp" width="308" height="236" alt="GIA Graduate Diamonds 수료증" loading="lazy"><b>Graduate Diamonds</b></li>
+        <li><img src="img/gia-1.webp" width="308" height="236" alt="GIA Graduate Colored Stones 수료증" loading="lazy"><b>Graduate Colored Stones</b></li>
+      </ul>
     </div>
-    <dl class="terms rv">
-      <div><dt>받는 날</dt><dd>감정 당일, 그 자리에서</dd></div>
-      <div><dt>지급 방법</dt><dd>현금 또는 계좌이체</dd></div>
-      <div><dt>비용</dt><dd>0원, 상담·감정 무료</dd></div>
-    </dl>
+    <ul class="facts rv stg">
+      <li><strong class="num">1985</strong><span>압구정 신사동 매장</span></li>
+      <li><strong class="num">3과정</strong><span>GIA 뉴욕 수료</span></li>
+      <li><strong class="num">18년</strong><span>감정사 감정 경력</span></li>
+      <li><strong class="num">30분</strong><span>사진 예상가 안내</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 예시값: 고객 동의 받은 실제 매입 내역으로 교체 -->
+<section class="sec deals" id="deals" aria-labelledby="dl-t">
+  <div class="wrap">
+    <h2 id="dl-t"><span class="live" aria-hidden="true"></span>최근 매입 완료</h2>
+    <p class="sub">고객님 동의를 받은 거래만 올려요. <i class="ex">예시</i></p>
+    <div class="deal-in">
+      <!-- 예시값: 매입 내역 40건은 아래 스크립트 DEALS 목록에 있어요. 사진은 영역만 잡아 둠 -->
+      <div class="deal-top rv" aria-live="polite"><div class="dimg"><span class="phx" data-cat="명품 시계">사진 영역</span></div><div class="dtx"><span>명품 시계</span><b>까르띠에 탱크 머스트 라지</b><strong class="num">412<small>만원</small></strong><em>매입 완료</em></div></div>
+      <div class="deal-win rv"><ul class="deal-list"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec rev" id="reviews" aria-labelledby="rv-t">
+  <div class="wrap">
+    <h2 id="rv-t">거래하신 분들의 후기</h2>
+    <!-- 임시 후기: 실서버(bluejewelrysalon.com) 후기 20건을 2026-12-23 옮겨 옴. 나중에 교체 -->
+    <p class="sub">거래를 마친 고객님이 남긴 후기예요.</p>
+    <div class="feed rv" role="region" aria-label="고객 후기 20건, 새 후기가 아래에서 차례로 올라옴" tabindex="0">
+      <ul class="talk">
+        <li><span class="av" aria-hidden="true">제</span><div><small>제OO 고객님 · 까르띠에 러브링</small><p>까르띠에 러브링 매입 상담 받았습니다. 처음 방문했지만 전혀 어색하지 않고 편안했습니다. 전체적으로 매우 만족스러운 경험이었습니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">채</span><div><small>채OO 고객님 · 중고 명품 주얼리</small><p>급하게 현금이 필요해서 중고 명품 주얼리를 가져갔습니다. 처음부터 끝까지 세심하게 챙겨 주셔서 감사했습니다. 제품 확인 과정이 세심해서 신뢰가 갔습니다. 강력 추천드려요.</p></div></li>
+        <li><span class="av" aria-hidden="true">정</span><div><small>정OO 고객님 · 명품 브랜드 주얼리</small><p>오랫동안 보관하던 제품을 편리하게 정리할 수 있어서 좋았습니다. 다시 방문하고 싶을 정도로 만족스러운 응대였습니다. 다음 거래도 여기서 진행하고 싶네요.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">한</span><div><small>한OO 고객님 · 다이아몬드 제품</small><p>서랍 속에 있던 다이아몬드 제품 정리했어요. 좋은 분위기에서 편안하게 거래를 진행했습니다. 상담이 친절하고 편안해서 좋은 경험이었습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">권</span><div><small>권OO 고객님 · 다이아 귀걸이</small><p>판매 절차가 복잡하지 않아 누구나 편하게 이용할 수 있을 것 같습니다. 다이아 귀걸이 팔 곳을 찾다가 방문하게 됐습니다. 다시 방문하고 싶을 정도로 만족스러운 응대였습니다. 친절함 최고입니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">김</span><div><small>김OO 고객님 · 다이아몬드 반지</small><p>제품 상태를 자세히 확인해 주셔서 안심할 수 있었습니다. 다이아몬드 반지 팔 곳을 찾다가 방문하게 됐습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">옥</span><div><small>옥OO 고객님 · 오메가 씨마스터</small><p>제품을 정확하게 확인하고 설명해 주셔서 믿음이 갔습니다. 오메가 씨마스터 팔 곳을 찾다가 방문하게 됐습니다. 상담이 군더더기 없이 깔끔해서 마음에 들었습니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">조</span><div><small>조OO 고객님 · 까르띠에 시계</small><p>제품에 대한 궁금증을 충분히 해결할 수 있었습니다. 선물 받았던 까르띠에 시계를 팔기로 마음먹고 방문했습니다. 오랜 시간 보관했던 제품을 깔끔하게 정리할 수 있었습니다. 또 올게요.</p></div></li>
+        <li><span class="av" aria-hidden="true">송</span><div><small>송OO 고객님 · 불가리 반지</small><p>판매를 고민하고 있었는데 상담받고 편하게 결정할 수 있었습니다. 몇 군데 알아보다가 여기서 불가리 반지를 팔았어요. 다음에도 판매할 제품이 있으면 다시 이용하고 싶습니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">편</span><div><small>편OO 고객님 · 까르띠에 시계</small><p>다이아몬드 주얼리도 꼼꼼하게 살펴봐 주셔서 좋았습니다. 몇 군데 알아보다가 여기서 까르띠에 시계를 팔았어요. 다음에 판매할 제품이 생기면 다시 이용할 생각입니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">진</span><div><small>진OO 고객님 · 불가리 반지</small><p>선물 받았던 불가리 반지를 팔기로 마음먹고 방문했습니다. 믿음직한 설명과 편안한 상담 분위기가 인상적이었습니다. 제품 확인 과정이 세심해서 신뢰가 갔습니다. 또 올게요.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">표</span><div><small>표OO 고객님 · 다이아몬드 제품</small><p>다이아몬드 제품 팔 곳을 찾다가 방문하게 됐습니다. 처음 생각했던 것보다 훨씬 간편하게 진행되었습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">양</span><div><small>양OO 고객님 · 불가리 세르펜티 목걸이</small><p>전화로 불가리 세르펜티 목걸이 문의 먼저 드리고 방문했어요. 제품 확인부터 안내까지 세심하게 신경 써 주셨습니다. 주변에도 추천하고 싶은 곳입니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">공</span><div><small>공OO 고객님 · 바쉐론 콘스탄틴 시계</small><p>전화로 바쉐론 콘스탄틴 시계 문의 먼저 드리고 방문했어요. 빠른 상담과 친절한 응대 모두 마음에 들었습니다. 친절하면서도 전문적인 응대가 인상 깊었습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">하</span><div><small>하OO 고객님 · 오메가 시계</small><p>제품 상태를 상세하게 확인하고 안내해 주셔서 좋았습니다. 급하게 현금이 필요해서 오메가 시계를 가져갔습니다. 또 올게요.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">소</span><div><small>소OO 고객님 · 골드 체인 목걸이</small><p>제품을 꼼꼼히 살펴봐 주시는 점이 마음에 들었습니다. 오래전에 산 골드 체인 목걸이를 처음으로 팔아 봤습니다. 친절하면서도 전문적인 응대가 인상 깊었습니다. 기분 좋게 거래를 마무리했습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">정</span><div><small>정OO 고객님 · 오메가 시계</small><p>친절한 응대 덕분에 기분 좋게 상담을 마쳤습니다. 집에 두기만 하던 오메가 시계를 정리하려고 찾아갔어요. 불필요한 절차가 없어서 편리하게 이용했습니다. 다음에도 판매할 제품이 있으면 다시 이용하고 싶습니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">염</span><div><small>염OO 고객님 · 롤렉스 시계</small><p>판매하는 입장에서 필요한 내용을 잘 설명해 주셨습니다. 친절한 상담에 다시 한번 감사드립니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">장</span><div><small>장OO 고객님 · 롤렉스 데이저스트</small><p>서랍 속에 있던 롤렉스 데이저스트 정리했어요. 궁금한 부분을 친절하게 설명해 주셔서 감사했습니다. 제품 상태를 자세히 확인해 주셔서 안심할 수 있었습니다. 추천합니다!</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">나</span><div><small>나OO 고객님 · 다이아몬드 제품</small><p>오래전에 산 다이아몬드 제품을 처음으로 팔아 봤습니다. 친절한 상담 덕분에 걱정 없이 판매할 수 있었습니다. 제품 확인 과정부터 마지막 안내까지 꼼꼼했습니다. 만족합니다.</p></div></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -826,9 +829,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" class="hq-way" aria-haspopup="dialog" aria-controls="way">오시는 길<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
     <div class="hq" role="region" aria-roledescription="carousel" aria-label="더블루 매장 사진">
       <div class="hq-frame">
-        <div class="hq-slide on"><picture><source media="(min-width:600px)" srcset="img/way_store2_w.webp" width="1152" height="648"><img src="img/way_store2_m.webp" width="691" height="864" alt="압구정 더블루 매장 전경. 검은 대리석 외벽에 금색 BLUE 간판과 진열창이 있습니다." loading="lazy"></picture></div>
-        <div class="hq-slide"><picture><source media="(min-width:600px)" srcset="img/way_inside_w.webp" width="1600" height="900"><img src="img/way_inside_m.webp" width="800" height="1000" alt="더블루 매장 내부. 흰 벽에 GIA 수료증이 걸려 있고, 긴 유리 진열장과 감정 장비가 놓여 있습니다." loading="lazy"></picture></div>
-        <div class="hq-slide"><picture><source media="(min-width:600px)" srcset="img/way_ring_w.webp" width="1600" height="900"><img src="img/way_ring_m.webp" width="800" height="1000" alt="진열장 안의 반지와 목걸이. 남색 상자 위에 금 반지가 놓여 있습니다." loading="lazy"></picture></div>
+        <div class="hq-slide on"><picture><source media="(min-width:600px)" srcset="img/way_store3_w.webp" width="1296" height="864"><img src="img/way_store3_m.webp" width="691" height="864" alt="압구정 더블루 매장 전경. 검은 대리석 외벽에 금색 BLUE 간판과 진열창이 있습니다." loading="lazy"></picture></div>
+        <div class="hq-slide"><picture><source media="(min-width:600px)" srcset="img/way_inside2_w.webp" width="1500" height="1000"><img src="img/way_inside_m.webp" width="800" height="1000" alt="더블루 매장 내부. 흰 벽에 GIA 수료증이 걸려 있고, 긴 유리 진열장과 감정 장비가 놓여 있습니다." loading="lazy"></picture></div>
+        <div class="hq-slide"><picture><source media="(min-width:600px)" srcset="img/way_ring2_w.webp" width="1500" height="1000"><img src="img/way_ring_m.webp" width="800" height="1000" alt="진열장 안의 반지와 목걸이. 남색 상자 위에 금 반지가 놓여 있습니다." loading="lazy"></picture></div>
       </div>
       <div class="hq-bar">
         <div class="hq-ctrl">
@@ -861,6 +864,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="btn btn-kakao wide" data-kakao="way" href="#"><svg class="kk" aria-hidden="true"><use href="#i-kakao"/></svg>카톡으로 방문 예약</a>
     </div>
   </dialog>
+</section>
+
+<section class="sec sell" id="sell" aria-labelledby="sl-t">
+  <div class="wrap">
+    <h2 id="sl-t">편하신 방법으로<br>파시면 돼요</h2>
+    <div class="sell-in rv">
+      <div class="way way-photo"><img src="img/store_white_1200.webp" srcset="img/store_white_800.webp 800w, img/store_white_1200.webp 1200w, img/store_white_1800.webp 1800w" sizes="100vw" width="2184" height="1092" alt="" loading="lazy"><div><h3>매장 방문</h3><em>당일 정산</em><ul><li>압구정 신사동 매장</li><li>감정사가 고객님 앞에서 실물 확인</li><li>그 자리에서 현금 또는 계좌이체</li></ul><a class="more" href="#store" data-way-open>오시는 길<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div>
+      <div class="way"><div><h3>택배 매입</h3><em>도착 당일 감정</em><ul><li>전국 어디서나</li><li>안전 포장 방법 안내</li><li>감정을 마치면 바로 정산</li></ul><a class="more" data-kakao="ways" href="#">카톡으로 접수하기<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div>
+    </div>
+    <dl class="terms rv">
+      <div><dt>받는 날</dt><dd>감정 당일, 그 자리에서</dd></div>
+      <div><dt>지급 방법</dt><dd>현금 또는 계좌이체</dd></div>
+      <div><dt>비용</dt><dd>0원, 상담·감정 무료</dd></div>
+    </dl>
+  </div>
 </section>
 
 <section class="sec faq-s" id="faq" aria-labelledby="fq-t">
