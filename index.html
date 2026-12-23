@@ -509,11 +509,10 @@ h1,h2:not(.vh){--gl:var(--ink);--gh:#7C93C9;background:linear-gradient(100deg,va
 .hq-slide.on img,.hq-slide.prev img{animation:hqPush 8.4s cubic-bezier(.32,.2,.5,1) both}
 .hq:not(.run) .hq-slide.on img{animation-play-state:paused}
 @keyframes hqPush{from{transform:scale(1.02)}to{transform:scale(1.1)}}
-
-.hq-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:8px}
-.hq-way{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 16px;border:0;border-radius:20px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:background .2s,box-shadow .2s}
-.hq-way svg{width:14px;height:14px;color:var(--accent);transition:transform .2s}
-.hq-ctrl{display:flex;align-items:center;gap:2px}
+.hq-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding-bottom:12px}
+.hq-way{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:18px;min-height:48px;padding:0 16px 0 20px;border:0;border-radius:24px;background:var(--accent);font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;transition:background .2s}
+.hq-way svg{width:16px;height:16px;transition:transform .2s}
+.hq-ctrl{display:flex;align-items:center;gap:2px;padding:2px 4px;border-radius:24px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hq-arrow,.hq-play{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--ink);cursor:pointer;transition:background .2s}
 .hq-arrow{box-shadow:inset 0 0 0 1px rgba(24,25,27,.35)}
 .hq-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -529,7 +528,7 @@ h1,h2:not(.vh){--gl:var(--ink);--gh:#7C93C9;background:linear-gradient(100deg,va
 .hq:not(.run) .hq-dots button.on i{animation-play-state:paused}
 @keyframes hqGauge{from{clip-path:inset(0 calc(100% - 6px) 0 0 round 3px)}to{clip-path:inset(0 round 3px)}}
 .hq-way:focus-visible,.hq-arrow:focus-visible,.hq-play:focus-visible,.hq-dots button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (hover:hover){.hq-way:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--accent)}.hq-way:hover svg{transform:translateX(2px)}.hq-arrow:hover,.hq-play:hover{background:rgba(24,25,27,.07)}}
+@media (hover:hover){.hq-way:hover{background:#1F2F52}.hq-way:hover svg{transform:translateX(2px)}.hq-arrow:hover,.hq-play:hover{background:rgba(24,25,27,.07)}}
 .store .st{margin-top:12px}
 .store .st li:nth-child(1){--lit:.15s}.store .st li:nth-child(2){--lit:.5s}.store .st li:nth-child(3){--lit:.85s}.store .st li:nth-child(4){--lit:1.2s}
 .js .store .st.in strong{animation:stLit 1.1s ease var(--lit,0s) both}
@@ -562,15 +561,8 @@ html:has(.wayd[open]){overflow:hidden}
 .wayd .btn-kakao{margin-top:8px}
 @media (hover:hover){.way-close:hover,.copy:hover{background:var(--bg2)}.copy:hover{background:#E6E6E2}}
 @media (min-width:600px){.wayd{inset:0;margin:auto;width:min(480px,100% - 48px);height:fit-content;max-height:calc(100dvh - 64px);border-radius:12px;box-shadow:0 24px 64px rgba(24,25,27,.3)}.wayd[open]{animation:wayPop .28s cubic-bezier(.22,.9,.3,1)}.way-grip{display:none}.way-head{padding-top:14px}}
-@media (prefers-reduced-motion:reduce){.hq-slide,.hq-slide.prev,.hq-slide.on{filter:none}}
 
 
-/* v7a: 사진 위 흐림·덮개 없앰, 오시는 길 버튼을 제목 아래 남색 버튼으로 */
-.hq-bar{justify-content:flex-end;padding:0 0 12px}
-.hq-ctrl{padding:2px 4px;border-radius:24px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.hq-way{margin-top:18px;min-height:48px;padding:0 16px 0 20px;border-radius:24px;background:var(--accent);color:#fff;box-shadow:none;font-size:15px;-webkit-backdrop-filter:none;backdrop-filter:none}
-.hq-way svg{width:16px;height:16px;color:#fff}
-@media (hover:hover){.hq-way:hover{background:#1F2F52;box-shadow:none}}
 /* ===== v6s: 애니메이션 (움직임 줄이기 설정 시 아래 reduce 규칙이 모두 끔) ===== */
 .intro{display:none}
 .js:not(.no-intro) .intro{display:grid;position:fixed;inset:0;z-index:200;place-items:center;background:var(--bg);animation:introOut .55s ease 1.75s forwards;cursor:pointer}
@@ -1030,7 +1022,6 @@ var DEALS=[["명품 시계","롤렉스 서브마리너 데이트",1450],["다이
     ms.forEach(function(m){ m.classList.remove('on'); }); ns.forEach(function(n){ n.classList.remove('lit'); });
     plan.forEach(function(s){ timers.push(setTimeout(function(){
       if(s[1]==='m'){ var m=ms[s[2]]; m.classList.add('on'); var st=m.getAttribute('data-step'); if(st) ns[st-1].classList.add('lit'); }
-      else if(s[1]==='n') ns[s[2]].classList.add('lit');
       else btn.hidden=false;
     },s[0]*1000)); });
   }
