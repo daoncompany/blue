@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google Tag Manager -->
+<script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("tbIntro")||matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){}</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -36,7 +37,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@type": "JewelryStore",
       "name": "더블루 THE BLUE",
       "description": "1985년부터 압구정 신사동에서 운영해 온 주얼리 살롱. 미국 GIA 졸업 감정사가 명품 시계·다이아·귀금속·금을 직접 감정하고 당일 정산합니다.",
-      "foundingDate": "1985",
+      "foundingDate": "1985", "sameAs": ["https://www.instagram.com/luxurytheblue", "https://map.naver.com/p/entry/place/297307265"], "hasMap": "https://map.naver.com/p/entry/place/297307265",
       "url": "https://bluejewelrysalon.com/",
       "image": "https://bluejewelrysalon.com/og.jpg",
       "telephone": "+82-2-3446-8964",
@@ -160,6 +161,7 @@ a,button,summary{touch-action:manipulation}
 .hero-bg{display:block;width:100%;height:260px;object-fit:cover;object-position:60% 50%}
 .hero-in{position:relative;z-index:1;width:100%;padding-top:30px;padding-bottom:40px}
 .hero h1{font-size:31px}
+.h1-kw{display:block;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;font-size:15px;font-weight:600;line-height:1.4;color:var(--mute);margin-bottom:10px}
 .lead{margin-top:12px;font-size:16px;color:var(--mute);max-width:30em}
 .cta{margin-top:22px;display:grid;grid-template-columns:1.55fr 1fr;gap:8px}
 .cta .btn{padding:0 10px}
@@ -176,17 +178,8 @@ a,button,summary{touch-action:manipulation}
 .tiles img{width:100%;aspect-ratio:239/486;object-fit:cover}
 .tiles b{display:block;margin-top:10px;font-size:15px;text-align:center}
 .note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}
-/* 후기: 말풍선 */
+/* 후기 */
 .rev{background:var(--bg2)}
-.talk{list-style:none;margin-top:28px;display:grid;gap:18px}
-.talk li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;max-width:92%}
-.talk li.r{grid-template-columns:1fr 40px;justify-self:end}
-.talk li.r .av{order:2}
-.av{width:40px;height:40px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:15px}
-.talk small{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
-.talk li.r small{text-align:right}
-.talk p{background:#fff;border:1px solid var(--line);padding:13px 15px;border-radius:4px 16px 16px 16px;font-size:16px;line-height:1.6}
-.talk li.r p{border-radius:16px 4px 16px 16px}
 /* 감정사 */
 .why{margin-top:16px;font-size:17px;font-weight:600;line-height:1.6;max-width:34em}
 .quote{margin-top:22px;padding-left:16px;border-left:2px solid var(--accent)}
@@ -280,6 +273,8 @@ a,button,summary{touch-action:manipulation}
 .info div{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .info div:first-child{border-top:1px solid var(--line)}
 .info dt{width:72px;flex:none;color:var(--mute)}
+.map{height:260px;margin:22px 0 0;border:1px solid var(--line);background:var(--bg2)}
+@media (min-width:1024px){.map{height:320px}}
 .wide{margin-top:18px;width:100%}
 /* FAQ */
 .faq-s{border-top:1px solid var(--line)}
@@ -350,13 +345,6 @@ a,button,summary{touch-action:manipulation}
   .tiles{gap:14px;margin-top:34px}
   .tiles b{font-size:16px}
   .note{font-size:16px}
-  .talk{max-width:860px}
-  .talk{gap:24px;margin-top:44px}
-  .talk li{max-width:76%;grid-template-columns:48px 1fr}
-  .talk li.r{grid-template-columns:1fr 48px}
-  .av{width:48px;height:48px;font-size:17px}
-  .talk p{font-size:17px;padding:16px 20px}
-  .talk small{font-size:14px}
   .why{font-size:20px;margin-top:22px}
   .quote{margin-top:30px;max-width:46em}
   .quote p{font-size:19px}
@@ -398,7 +386,135 @@ a,button,summary{touch-action:manipulation}
   .final p{font-size:18px}
   .final .btn{width:auto;height:60px;padding:0 36px;font-size:17px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+/* ===== v6s: 자료 칸(예시) ===== */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ex{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:0;padding:1px 6px;border:1px dashed #B4483A;color:#B4483A;vertical-align:1px;margin-left:4px;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.gild{font-style:normal;background:linear-gradient(100deg,var(--ink) 0 38%,#7C93C9 50%,var(--ink) 62% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cmp{margin-top:20px;background:#fff;border:1px solid var(--line);padding:14px 16px 16px;max-width:440px}
+.cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cmp-h b{font-size:15px}.cmp-h span{font-size:13.5px;color:var(--mute)}.cmp-h .ex{margin-left:auto}
+.cmp-r{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:14.5px;color:var(--mute)}
+.cmp-r strong{font-size:22px;color:var(--ink);font-family:"Noto Serif KR",serif;letter-spacing:-.02em}
+.cmp-r small{font-size:13px;margin-left:2px;font-family:"Pretendard Variable",Pretendard,sans-serif;color:var(--mute)}
+.cmp-r.me{color:var(--accent);font-weight:700}.cmp-r.me strong{font-size:28px;color:var(--accent)}
+.cmp-d{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:4px 10px}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.st{list-style:none;display:grid;grid-template-columns:1fr 1fr}
+.st li{padding:24px 6px 22px;text-align:center}
+.st li:nth-child(odd){border-right:1px solid var(--line)}
+.st li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.st strong{display:block;font-family:"Noto Serif KR",serif;font-size:30px;line-height:1.15;color:var(--accent);letter-spacing:-.02em}
+.st span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.st strong span{display:inline;margin:0;font-size:inherit;color:inherit}
+.deals h2{display:flex;align-items:center;gap:10px}
+.live{width:10px;height:10px;border-radius:50%;background:#2F9E5B;flex:none;position:relative}
+.live::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #2F9E5B;opacity:0}
+.deal-in{margin-top:26px;display:grid;gap:14px}
+.deal-top{display:grid;grid-template-columns:1fr;background:#fff;border:1px solid var(--line)}
+.dimg{position:relative;overflow:hidden}
+.dimg img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dtx{padding:16px 18px 18px}
+.dtx span{font-size:13.5px;color:var(--mute)}.dtx b{display:block;font-size:18px;line-height:1.4}
+.dtx strong{display:block;margin-top:8px;font-family:"Noto Serif KR",serif;font-size:32px;line-height:1.1;color:var(--accent)}
+.dtx strong span{font-size:inherit;color:inherit}
+.dtx strong small{font-size:15px;margin-left:3px;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.dtx em{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:var(--mute)}
+.deal-list{list-style:none;background:#fff;border:1px solid var(--line)}
+.deal-list li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 14px}
+.deal-list li+li{border-top:1px solid var(--line)}
+.deal-list img{width:56px;height:56px;object-fit:cover}
+.deal-list span{display:block;font-size:13px;color:var(--mute)}.deal-list b{display:block;font-size:15px;line-height:1.35}
+.deal-list p{text-align:right;font-weight:700;font-size:16px;white-space:nowrap}
+.deal-list p em{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:var(--mute)}
+@media (min-width:768px){
+  .st{grid-template-columns:repeat(4,1fr)}
+  .st li{border-bottom:0!important;border-right:1px solid var(--line)}
+  .st li:last-child{border-right:0}
+  .deal-top{grid-template-columns:1.1fr 1fr;align-items:center}
+}
+@media (min-width:1024px){
+  .st strong{font-size:40px}.st li{padding:36px 8px 32px}
+  .deal-in{grid-template-columns:1.15fr 1fr;align-items:stretch}
+  .deal-top{grid-template-columns:1fr}
+  .dimg img{aspect-ratio:16/9}
+  .deal-list li{padding:16px 18px}
+}
+
+
+/* ===== v6u: 후기 피드 (아래에서 새 말풍선이 올라옴) ===== */
+.feed{position:relative;margin-top:26px;height:470px;overflow:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%);mask-image:linear-gradient(180deg,transparent,#000 14%)}
+.js .feed{overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.talk{list-style:none;display:flex;flex-direction:column;gap:18px;padding-top:40px}
+.js .feed .talk li{display:none}
+.js .feed .talk li.on{display:grid}
+.feed .talk li.new{animation:feedIn .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes feedIn{from{max-height:0;opacity:0;transform:translateY(24px) scale(.97);margin-top:-18px}to{max-height:260px;opacity:1;transform:none;margin-top:0}}
+.talk li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;max-width:92%;overflow:hidden}
+.talk li.r{grid-template-columns:1fr 40px;align-self:flex-end}
+.talk li.r .av{order:2}
+.av{width:40px;height:40px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);background:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.talk small{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.talk li.r small{text-align:right}
+.talk p{background:#fff;border:1px solid var(--line);padding:13px 15px;border-radius:4px 16px 16px 16px;font-size:16px;line-height:1.6}
+.talk li.r p{border-radius:16px 4px 16px 16px}
+@media (min-width:1024px){
+  .feed{max-width:860px;height:520px;margin-top:40px}
+  .talk{gap:22px}
+  .talk li{max-width:76%;grid-template-columns:48px 1fr}
+  .talk li.r{grid-template-columns:1fr 48px}
+  .av{width:48px;height:48px;font-size:17px}
+  .talk p{font-size:17px;padding:16px 20px}
+}
+@media (prefers-reduced-motion:reduce){.js .feed{overflow:auto;display:block;-webkit-mask-image:none;mask-image:none}.js .feed .talk li{display:grid}}
+
+/* ===== v6s: 애니메이션 (움직임 줄이기 설정 시 아래 reduce 규칙이 모두 끔) ===== */
+.intro{display:none}
+.js:not(.no-intro) .intro{display:grid;position:fixed;inset:0;z-index:200;place-items:center;background:var(--bg);animation:introOut .55s ease 1.75s forwards;cursor:pointer}
+.intro-in{display:grid;justify-items:center;gap:6px}
+.intro-in img{width:62px;animation:introPop .7s cubic-bezier(.16,1,.3,1) .1s both}
+.intro-in b{font-size:22px;letter-spacing:.34em;margin-right:-.34em;animation:introTrack 1.1s cubic-bezier(.16,1,.3,1) .25s both}
+.intro-in span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--accent);animation:fadeUp .7s ease .6s both}
+.intro-line{display:block;width:120px;height:1px;background:var(--accent);margin-top:10px;transform-origin:left;animation:lineGrow .9s cubic-bezier(.16,1,.3,1) .7s both}
+.intro.out{animation:introOut .35s ease forwards}
+@keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes introPop{from{opacity:0;transform:scale(.6) rotate(-8deg)}}
+@keyframes introTrack{from{opacity:0;letter-spacing:.9em}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes lineGrow{from{transform:scaleX(0)}}
+.hero-bg{animation:dolly 8s cubic-bezier(.16,1,.3,1) both}
+@keyframes dolly{from{transform:scale(1.09)}}
+.gild{animation:gild 3.4s ease-in-out 1.2s infinite}
+@keyframes gild{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+.js .cmp{opacity:0;transform:translateY(14px);animation:fadeUp2 .8s cubic-bezier(.16,1,.3,1) .5s forwards}
+.js:not(.no-intro) .cmp{animation-delay:2.1s}
+.js.no-intro .cmp{animation-delay:.3s}
+@keyframes fadeUp2{to{opacity:1;transform:none}}
+.cmp-d{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.js:not(.no-intro) .cmp-d{animation-delay:3.2s}.js.no-intro .cmp-d{animation-delay:1.4s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.js .stg>*{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*90ms + .1s)}
+.js .stg.in>*,.js .in .stg>*{opacity:1;transform:none}
+.js .rv.stg{opacity:1;transform:none}
+.grid .ph,.dimg{isolation:isolate}
+.sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-130%)}
+.in .sheen{animation:sweep 1.3s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--i,0)*120ms + .5s)}
+@keyframes sweep{to{transform:translateX(130%)}}
+.js .chat .m{opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right}
+.js .chat .m.you{transform-origin:bottom left}
+.chat.in .m{animation:msgIn .45s cubic-bezier(.16,1,.3,1) forwards}
+.chat.in .m:nth-child(1){animation-delay:.3s}.chat.in .m:nth-child(2){animation-delay:.9s}
+.chat.in .m:nth-child(3){animation-delay:2s}.chat.in .m:nth-child(4){animation-delay:2.9s}
+@keyframes msgIn{to{opacity:1;transform:none}}
+.steps.in .n{animation:lit .5s ease forwards;animation-delay:calc(var(--i,0)*.45s + .4s)}
+@keyframes lit{to{background:var(--accent);color:#fff}}
+.live::after{animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{opacity:.7;transform:scale(.5)}100%{opacity:0;transform:scale(1.5)}}
+.deal-top.in .dtx strong{animation:pop .5s cubic-bezier(.34,1.56,.64,1) .2s both}
+.final .btn-kakao{position:relative}
+.final .btn-kakao::after{content:"";position:absolute;inset:0;border:2px solid #FEE500;opacity:0;animation:halo 2.6s ease-out 1s infinite}
+@keyframes halo{0%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.12,1.35)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.js .stg>*,.js .chat .m,.js .cmp{opacity:1;transform:none}.intro{display:none!important}}
 </style>
 </head>
 <body>
@@ -413,6 +529,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 </svg>
+<div class="intro" aria-hidden="true"><div class="intro-in"><img src="img/logo-mark.png" width="62" height="49" alt=""><b>THE BLUE</b><span>Since 1985, Apgujeong</span><i class="intro-line"></i></div></div>
 <header class="hd">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="더블루 THE BLUE 처음으로"><img src="img/logo-mark.png" width="62" height="49" alt=""><span class="wm" translate="no">THE BLUE</span></a>
@@ -424,14 +541,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="top">
 <section class="hero" aria-labelledby="hero-t">
-  <img class="hero-bg" src="img/store_white.jpg" width="2184" height="1092" alt="더블루 주얼리 살롱 매장 내부" fetchpriority="high">
+  <img class="hero-bg" src="img/store_white_1200.webp" srcset="img/store_white_800.webp 800w, img/store_white_1200.webp 1200w, img/store_white_1800.webp 1800w" sizes="100vw" width="2184" height="1092" alt="더블루 주얼리 살롱 매장 내부" fetchpriority="high">
   <div class="wrap hero-in">
     <p class="script">Since 1985, Apgujeong</p>
-    <h1 id="hero-t">사진 네 장이면<br><span class="nw">매입가를 안내해 드려요</span></h1>
+    <h1 id="hero-t"><span class="h1-kw">압구정 명품시계·다이아·금 매입</span>사진 네 장이면<br><span class="nw"><em class="gild">매입가</em>를 안내해 드려요</span></h1>
     <p class="lead">미국 GIA를 졸업한 감정사가 시계·다이아·금을 직접 보고 매입가를 안내해요.</p>
     <div class="cta">
       <a class="btn btn-kakao" data-kakao="hero" href="#"><svg class="kk" aria-hidden="true"><use href="#i-kakao"/></svg>카톡으로 사진 보내기</a>
       <a class="btn btn-line" href="tel:0234468964"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>전화 상담</a>
+    </div>
+    <!-- 예시값: 업체 실제 비교 사례로 교체 -->
+    <div class="cmp" role="group" aria-label="같은 사진 견적 비교 예시">
+      <div class="cmp-h"><b>롤렉스 서브마리너 데이트</b><span>같은 사진으로 받은 견적 비교</span><i class="ex">예시</i></div>
+      <div class="cmp-r"><span>다른 곳 평균</span><strong class="num"><span data-count="1380">1,380</span><small>만원</small></strong></div>
+      <div class="cmp-r me"><span>더블루 안내가</span><strong class="num"><span data-count="1450">1,450</span><small>만원</small></strong></div>
+      <p class="cmp-d num">+70만원 더</p>
     </div>
     <ul class="chips">
       <li>GIA 감정사</li><li>보증서 없어도 매입</li><li>당일 현금 정산</li>
@@ -443,26 +567,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="sec items" id="items" aria-labelledby="it-t">
   <div class="wrap">
     <h2 id="it-t">이런 품목을 매입해요</h2>
-    <ul class="grid rv">
-      <li class="ph"><img src="img/ring_crush_2.jpg" width="900" height="900" alt="" loading="lazy"><b>금 · 골드바</b><span>순금 · 18K · 14K</span></li>
-      <li class="ph"><img src="img/watch_tank_2.jpg" width="1152" height="864" alt="" loading="lazy"><em>Cartier<br>Rolex<br>Omega</em><b>명품 시계</b><span>보증서가 없어도 감정</span></li>
-      <li class="ph"><img src="img/diamond.jpg" width="1152" height="864" alt="" loading="lazy"><em>GIA<br>Diamond</em><b>다이아몬드</b><span>감정서가 없어도 매입</span></li>
-      <li class="ph low"><img src="img/earring_2.jpg" width="700" height="1253" alt="" loading="lazy"><b>브랜드 주얼리</b><span class=nw>티파니·불가리·반클리프</span></li>
+    <ul class="grid rv stg">
+      <li class="ph"><img src="img/ring_crush_2.webp" width="900" height="900" alt="찌그러진 금반지" loading="lazy"><b>금 · 골드바</b><span>순금 · 18K · 14K</span></li>
+      <li class="ph"><img src="img/watch_tank_2.webp" width="1152" height="864" alt="까르띠에 탱크 시계" loading="lazy"><em>Cartier<br>Rolex<br>Omega</em><b>명품 시계</b><span>보증서가 없어도 감정</span></li>
+      <li class="ph"><img src="img/diamond.webp" width="1152" height="864" alt="나석 다이아몬드" loading="lazy"><em>GIA<br>Diamond</em><b>다이아몬드</b><span>감정서가 없어도 매입</span></li>
+      <li class="ph low"><img src="img/earring_2.webp" width="700" height="1253" alt="꽃 모양 금 귀걸이" loading="lazy"><b>브랜드 주얼리</b><span class=nw>티파니·불가리·반클리프</span></li>
     </ul>
     <p class="brands rv" translate="no"><span>ROLEX</span><i></i><span>PATEK PHILIPPE</span><i></i><span>VACHERON CONSTANTIN</span><i></i><span>Cartier</span><i></i><span>OMEGA</span><i></i><span>TIFFANY &amp; Co.</span><i></i><span>BVLGARI</span><i></i><span>Van Cleef &amp; Arpels</span><i></i><span>CHAUMET</span><i></i><span>DAMIANI</span></p>
   </div>
 </section>
 
+<!-- 예시값: 업체 실제 수치로 교체 (41년은 1985년 기준 계산값) -->
+<section class="stats" aria-labelledby="sa-t">
+  <div class="wrap">
+    <h2 id="sa-t" class="vh">더블루 매입 실적</h2>
+    <ul class="st rv stg">
+      <li><strong class="num"><span data-count="12400">12,400</span>건</strong><span>누적 매입 <i class="ex">예시</i></span></li>
+      <li><strong class="num"><span data-count="18">18</span>분</strong><span>평균 견적 회신 <i class="ex">예시</i></span></li>
+      <li><strong class="num"><span data-count="74">74</span>%</strong><span>다시 찾는 고객 <i class="ex">예시</i></span></li>
+      <li><strong class="num"><span data-count="41">41</span>년</strong><span>압구정 같은 자리</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sec cond" id="cond" aria-labelledby="cd-t">
   <div class="wrap cond-in">
-    <figure class="cond-big rv"><img src="img/v6_ring1_tall.jpg" width="660" height="720" alt="벨벳 위에 놓인 금반지" loading="lazy"></figure>
+    <figure class="cond-big rv"><img src="img/v6_ring1_tall.webp" width="660" height="720" alt="벨벳 위에 놓인 금반지" loading="lazy"></figure>
     <div class="cond-copy rv">
       <h2 id="cd-t">이것도 매입되나요?</h2>
       <p class="sub">보증서·감정서가 없어도, 망가진 금도 매입해요.</p>
       <ul class="tiles">
-        <li><img src="img/earring_2.jpg" width="700" height="1253" alt="짝을 잃은 금 귀걸이" loading="lazy"><b>짝 잃은 귀걸이</b></li>
-        <li><img src="img/chain_2.jpg" width="700" height="1253" alt="끊어진 금 팔찌" loading="lazy"><b>끊어진 팔찌</b></li>
-        <li><img src="img/ring_crush_2.jpg" width="900" height="900" alt="찌그러진 금반지" loading="lazy"><b>찌그러진 반지</b></li>
+        <li><img src="img/earring_2.webp" width="700" height="1253" alt="짝을 잃은 금 귀걸이" loading="lazy"><b>짝 잃은 귀걸이</b></li>
+        <li><img src="img/chain_2.webp" width="700" height="1253" alt="끊어진 금 팔찌" loading="lazy"><b>끊어진 팔찌</b></li>
+        <li><img src="img/ring_crush_2.webp" width="900" height="900" alt="찌그러진 금반지" loading="lazy"><b>찌그러진 반지</b></li>
       </ul>
       <p class="note">감정서 없는 다이아, 보증서 없는 명품 시계도 <span class=nw>감정해 드려요.</span></p>
       <ul class="states"><li>보증서 없음</li><li>구성품 없음</li><li>한쪽만 남은 귀걸이</li><li>끊어진 팔찌·목걸이</li><li>감정서 없는 다이아</li><li>오래된 시계</li><li>멈춘 시계</li><li>각인이 흐린 금</li></ul>
@@ -473,11 +610,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="sec rev" id="reviews" aria-labelledby="rv-t">
   <div class="wrap">
     <h2 id="rv-t">거래하신 분들의 후기</h2>
-    <ul class="talk rv">
-      <li><span class="av" aria-hidden="true">김</span><div><small>김OO 고객님 · 오메가 씨마스터</small><p>사진만 보냈는데 30분 만에 견적이 왔어요. 방문 감정가도 처음 안내받은 금액 그대로였습니다.</p></div></li>
-      <li class="r"><span class="av" aria-hidden="true">최</span><div><small>최OO 고객님 · 까르띠에 탱크</small><p>보증서가 없어서 걱정했는데 꼼꼼하게 감정해 주시고 정당한 가격에 매입해 주셨어요.</p></div></li>
-      <li><span class="av" aria-hidden="true">정</span><div><small>정OO 고객님 · 18K 금반지</small><p>택배 매입으로 진행했는데 과정 하나하나 연락 주셔서 안심하고 맡길 수 있었습니다.</p></div></li>
-    </ul>
+    <!-- 임시 후기: 실서버(bluejewelrysalon.com) 후기 20건을 2026-12-23 옮겨 옴. 나중에 교체 -->
+    <p class="sub">거래를 마친 고객님이 남긴 후기예요.</p>
+    <div class="feed rv" role="region" aria-label="고객 후기 20건, 새 후기가 아래에서 차례로 올라옴" tabindex="0">
+      <ul class="talk">
+        <li><span class="av" aria-hidden="true">제</span><div><small>제OO 고객님 · 까르띠에 러브링</small><p>까르띠에 러브링 매입 상담 받았습니다. 처음 방문했지만 전혀 어색하지 않고 편안했습니다. 전체적으로 매우 만족스러운 경험이었습니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">채</span><div><small>채OO 고객님 · 중고 명품 주얼리</small><p>급하게 현금이 필요해서 중고 명품 주얼리를 가져갔습니다. 처음부터 끝까지 세심하게 챙겨 주셔서 감사했습니다. 제품 확인 과정이 세심해서 신뢰가 갔습니다. 강력 추천드려요.</p></div></li>
+        <li><span class="av" aria-hidden="true">정</span><div><small>정OO 고객님 · 명품 브랜드 주얼리</small><p>오랫동안 보관하던 제품을 편리하게 정리할 수 있어서 좋았습니다. 다시 방문하고 싶을 정도로 만족스러운 응대였습니다. 다음 거래도 여기서 진행하고 싶네요.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">한</span><div><small>한OO 고객님 · 다이아몬드 제품</small><p>서랍 속에 있던 다이아몬드 제품 정리했어요. 좋은 분위기에서 편안하게 거래를 진행했습니다. 상담이 친절하고 편안해서 좋은 경험이었습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">권</span><div><small>권OO 고객님 · 다이아 귀걸이</small><p>판매 절차가 복잡하지 않아 누구나 편하게 이용할 수 있을 것 같습니다. 다이아 귀걸이 팔 곳을 찾다가 방문하게 됐습니다. 다시 방문하고 싶을 정도로 만족스러운 응대였습니다. 친절함 최고입니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">김</span><div><small>김OO 고객님 · 다이아몬드 반지</small><p>제품 상태를 자세히 확인해 주셔서 안심할 수 있었습니다. 다이아몬드 반지 팔 곳을 찾다가 방문하게 됐습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">옥</span><div><small>옥OO 고객님 · 오메가 씨마스터</small><p>제품을 정확하게 확인하고 설명해 주셔서 믿음이 갔습니다. 오메가 씨마스터 팔 곳을 찾다가 방문하게 됐습니다. 상담이 군더더기 없이 깔끔해서 마음에 들었습니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">조</span><div><small>조OO 고객님 · 까르띠에 시계</small><p>제품에 대한 궁금증을 충분히 해결할 수 있었습니다. 선물 받았던 까르띠에 시계를 팔기로 마음먹고 방문했습니다. 오랜 시간 보관했던 제품을 깔끔하게 정리할 수 있었습니다. 또 올게요.</p></div></li>
+        <li><span class="av" aria-hidden="true">송</span><div><small>송OO 고객님 · 불가리 반지</small><p>판매를 고민하고 있었는데 상담받고 편하게 결정할 수 있었습니다. 몇 군데 알아보다가 여기서 불가리 반지를 팔았어요. 다음에도 판매할 제품이 있으면 다시 이용하고 싶습니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">편</span><div><small>편OO 고객님 · 까르띠에 시계</small><p>다이아몬드 주얼리도 꼼꼼하게 살펴봐 주셔서 좋았습니다. 몇 군데 알아보다가 여기서 까르띠에 시계를 팔았어요. 다음에 판매할 제품이 생기면 다시 이용할 생각입니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">진</span><div><small>진OO 고객님 · 불가리 반지</small><p>선물 받았던 불가리 반지를 팔기로 마음먹고 방문했습니다. 믿음직한 설명과 편안한 상담 분위기가 인상적이었습니다. 제품 확인 과정이 세심해서 신뢰가 갔습니다. 또 올게요.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">표</span><div><small>표OO 고객님 · 다이아몬드 제품</small><p>다이아몬드 제품 팔 곳을 찾다가 방문하게 됐습니다. 처음 생각했던 것보다 훨씬 간편하게 진행되었습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">양</span><div><small>양OO 고객님 · 불가리 세르펜티 목걸이</small><p>전화로 불가리 세르펜티 목걸이 문의 먼저 드리고 방문했어요. 제품 확인부터 안내까지 세심하게 신경 써 주셨습니다. 주변에도 추천하고 싶은 곳입니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">공</span><div><small>공OO 고객님 · 바쉐론 콘스탄틴 시계</small><p>전화로 바쉐론 콘스탄틴 시계 문의 먼저 드리고 방문했어요. 빠른 상담과 친절한 응대 모두 마음에 들었습니다. 친절하면서도 전문적인 응대가 인상 깊었습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">하</span><div><small>하OO 고객님 · 오메가 시계</small><p>제품 상태를 상세하게 확인하고 안내해 주셔서 좋았습니다. 급하게 현금이 필요해서 오메가 시계를 가져갔습니다. 또 올게요.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">소</span><div><small>소OO 고객님 · 골드 체인 목걸이</small><p>제품을 꼼꼼히 살펴봐 주시는 점이 마음에 들었습니다. 오래전에 산 골드 체인 목걸이를 처음으로 팔아 봤습니다. 친절하면서도 전문적인 응대가 인상 깊었습니다. 기분 좋게 거래를 마무리했습니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">정</span><div><small>정OO 고객님 · 오메가 시계</small><p>친절한 응대 덕분에 기분 좋게 상담을 마쳤습니다. 집에 두기만 하던 오메가 시계를 정리하려고 찾아갔어요. 불필요한 절차가 없어서 편리하게 이용했습니다. 다음에도 판매할 제품이 있으면 다시 이용하고 싶습니다.</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">염</span><div><small>염OO 고객님 · 롤렉스 시계</small><p>판매하는 입장에서 필요한 내용을 잘 설명해 주셨습니다. 친절한 상담에 다시 한번 감사드립니다.</p></div></li>
+        <li><span class="av" aria-hidden="true">장</span><div><small>장OO 고객님 · 롤렉스 데이저스트</small><p>서랍 속에 있던 롤렉스 데이저스트 정리했어요. 궁금한 부분을 친절하게 설명해 주셔서 감사했습니다. 제품 상태를 자세히 확인해 주셔서 안심할 수 있었습니다. 추천합니다!</p></div></li>
+        <li class="r"><span class="av" aria-hidden="true">나</span><div><small>나OO 고객님 · 다이아몬드 제품</small><p>오래전에 산 다이아몬드 제품을 처음으로 팔아 봤습니다. 친절한 상담 덕분에 걱정 없이 판매할 수 있었습니다. 제품 확인 과정부터 마지막 안내까지 꼼꼼했습니다. 만족합니다.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 예시값: 고객 동의 받은 실제 매입 내역으로 교체 -->
+<section class="sec deals" id="deals" aria-labelledby="dl-t">
+  <div class="wrap">
+    <h2 id="dl-t"><span class="live" aria-hidden="true"></span>최근 매입 완료</h2>
+    <p class="sub">고객님 동의를 받은 거래만 올려요. <i class="ex">예시</i></p>
+    <div class="deal-in">
+      <div class="deal-top rv"><div class="dimg"><img src="img/watch_tank_2.webp" width="1152" height="864" alt="까르띠에 탱크 시계" loading="lazy"></div><div class="dtx"><span>까르띠에</span><b>탱크 머스트 라지</b><strong class="num"><span data-count="412">412</span><small>만원</small></strong><em>2시간 전 매입 완료</em></div></div>
+      <ul class="deal-list rv stg">
+        <li><img src="img/diamond.webp" width="1152" height="864" alt="" loading="lazy"><div><span>다이아몬드</span><b>1.02캐럿 나석</b></div><p class="num">620만원<em>35분 전</em></p></li>
+        <li><img src="img/ring_crush_2.webp" width="900" height="900" alt="" loading="lazy"><div><span>금</span><b>18K 반지 12.4g</b></div><p class="num">98만원<em>1시간 전</em></p></li>
+        <li><img src="img/chain_2.webp" width="700" height="1253" alt="" loading="lazy"><div><span>금</span><b>14K 체인 팔찌 15g</b></div><p class="num">72만원<em>3시간 전</em></p></li>
+        <li><img src="img/earring_2.webp" width="700" height="1253" alt="" loading="lazy"><div><span>주얼리</span><b>18K 귀걸이 한 짝</b></div><p class="num">41만원<em>5시간 전</em></p></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -487,13 +662,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="why">더블루는 주얼리를 직접 판매하는 매장이에요. <span class=nw>되팔 시세를</span> 알기 때문에 매입가를 정확하게 <span class=nw>안내할 수 있어요.</span></p>
     <blockquote class="quote rv"><p>“고객님이 보유하신 다이아몬드 및 귀금속을 감정사가 정확하고 빠르게 감정하여 최상의 결과를 드리겠습니다.”</p><cite>더블루 회사소개 중</cite></blockquote>
     <div class="mat rv">
-      <ul class="gia">
-        <li><img src="img/gia-2.jpg" width="308" height="236" alt="GIA Graduate Gemologist 수료증" loading="lazy"><b>Graduate Gemologist</b></li>
-        <li><img src="img/gia-3.jpg" width="308" height="236" alt="GIA Graduate Diamonds 수료증" loading="lazy"><b>Graduate Diamonds</b></li>
-        <li><img src="img/gia-1.jpg" width="308" height="236" alt="GIA Graduate Colored Stones 수료증" loading="lazy"><b>Graduate Colored Stones</b></li>
+      <ul class="gia stg">
+        <li><img src="img/gia-2.webp" width="308" height="236" alt="GIA Graduate Gemologist 수료증" loading="lazy"><b>Graduate Gemologist</b></li>
+        <li><img src="img/gia-3.webp" width="308" height="236" alt="GIA Graduate Diamonds 수료증" loading="lazy"><b>Graduate Diamonds</b></li>
+        <li><img src="img/gia-1.webp" width="308" height="236" alt="GIA Graduate Colored Stones 수료증" loading="lazy"><b>Graduate Colored Stones</b></li>
       </ul>
     </div>
-    <ul class="facts rv">
+    <ul class="facts rv stg">
       <li><strong class="num">1985</strong><span>압구정 신사동 매장</span></li>
       <li><strong class="num">3과정</strong><span>GIA 뉴욕 수료</span></li>
       <li><strong class="num">18년</strong><span>감정사 감정 경력</span></li>
@@ -511,12 +686,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="chat-top"><span class="cav"><img src="img/logo-mark.png" width="62" height="49" alt=""></span><div><b>더블루 THE BLUE</b><span>감정사가 직접 답장해요</span></div><em>상담 예시</em></div>
         <div class="msgs">
           <p class="m me">금반지인데 매입되나요?</p>
-          <div class="m me pics" role="group" aria-label="보낸 사진 2장"><img src="img/v6_ring1_tall.jpg" width="660" height="720" alt=""><img src="img/v6_ring1_wide.jpg" width="1080" height="400" alt=""></div>
+          <div class="m me pics" role="group" aria-label="보낸 사진 2장"><img src="img/v6_ring1_tall.webp" width="660" height="720" alt=""><img src="img/v6_ring1_wide.webp" width="1080" height="400" alt=""></div>
           <p class="m you">사진 잘 받았어요. 안쪽 각인이 보이게 <span class=nw>한 장만</span> 더 보내주시면 예상 매입가 바로 안내드릴게요.</p>
           <p class="m you">방문하시면 그 자리에서 감정하고 당일 정산해 드려요.</p>
         </div>
       </div>
-      <ol class="steps rv">
+      <ol class="steps rv stg">
         <li><b class="n num">1</b><div><h3>카톡으로 사진 네 장 전송</h3><p>정면·옆면·로고·시리얼 번호만 보내시면 돼요.</p></div></li>
         <li><b class="n num">2</b><div><h3>30분 안에 예상 매입가 안내</h3><p>감정사가 영업시간 기준으로 직접 답장해요.</p></div></li>
         <li><b class="n num">3</b><div><h3>매장 방문 또는 택배 접수</h3><p>금액이 마음에 들지 않으면 여기서 <span class=nw>그만두셔도 돼요.</span></p></div></li>
@@ -533,10 +708,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="sub">사진이 선명할수록 실제 매입가에 가까운 금액을 안내드릴 수 있어요.</p>
     <div class="shot-in rv">
       <ul class="shots">
-        <li><div class="vf"><img src="img/shot_front.jpg" width="285" height="163" alt="시계 정면 전체 예시" loading="lazy"></div><h3>정면</h3><p>물건 전체가 한 장에 나오게</p></li>
-        <li><div class="vf"><img src="img/shot_side.jpg" width="285" height="163" alt="시계 케이스 옆면과 용두 예시" loading="lazy"></div><h3>옆면</h3><p>두께와 측면 상태</p></li>
-        <li><div class="vf"><img src="img/shot_logo.jpg" width="285" height="163" alt="다이얼의 브랜드 로고 예시" loading="lazy"></div><h3>로고·각인</h3><p>브랜드 로고, 18K·14K 각인</p></li>
-        <li><div class="vf"><img src="img/shot_serial.jpg" width="285" height="163" alt="케이스 안쪽에 새겨진 시리얼 번호 예시" loading="lazy"></div><h3>시리얼 번호</h3><p>뒷면이나 케이스 옆 번호</p></li>
+        <li><div class="vf"><img src="img/shot_front.webp" width="285" height="163" alt="시계 정면 전체 예시" loading="lazy"></div><h3>정면</h3><p>물건 전체가 한 장에 나오게</p></li>
+        <li><div class="vf"><img src="img/shot_side.webp" width="285" height="163" alt="시계 케이스 옆면과 용두 예시" loading="lazy"></div><h3>옆면</h3><p>두께와 측면 상태</p></li>
+        <li><div class="vf"><img src="img/shot_logo.webp" width="285" height="163" alt="다이얼의 브랜드 로고 예시" loading="lazy"></div><h3>로고·각인</h3><p>브랜드 로고, 18K·14K 각인</p></li>
+        <li><div class="vf"><img src="img/shot_serial.webp" width="285" height="163" alt="케이스 안쪽에 새겨진 시리얼 번호 예시" loading="lazy"></div><h3>시리얼 번호</h3><p>뒷면이나 케이스 옆 번호</p></li>
       </ul>
     </div>
   </div>
@@ -548,7 +723,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <h2 id="sl-t">편하신 방법으로<br>파시면 돼요</h2>
     <div class="sell-in rv">
-      <div class="way way-photo"><img src="img/store_white.jpg" width="2184" height="1092" alt="" loading="lazy"><div><h3>매장 방문</h3><em>당일 정산</em><ul><li>압구정 신사동 매장</li><li>감정사가 고객님 앞에서 실물 확인</li><li>그 자리에서 현금 또는 계좌이체</li></ul></div></div>
+      <div class="way way-photo"><img src="img/store_white_1200.webp" srcset="img/store_white_800.webp 800w, img/store_white_1200.webp 1200w, img/store_white_1800.webp 1800w" sizes="100vw" width="2184" height="1092" alt="" loading="lazy"><div><h3>매장 방문</h3><em>당일 정산</em><ul><li>압구정 신사동 매장</li><li>감정사가 고객님 앞에서 실물 확인</li><li>그 자리에서 현금 또는 계좌이체</li></ul></div></div>
       <div class="way"><div><h3>택배 매입</h3><em>도착 당일 감정</em><ul><li>전국 어디서나</li><li>안전 포장 방법 안내</li><li>감정을 마치면 바로 정산</li></ul><a class="more" data-kakao="ways" href="#">카톡으로 접수하기<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div></div>
     </div>
     <dl class="terms rv">
@@ -572,6 +747,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div><dt>전화</dt><dd><a class="num" href="tel:0234468964">02-3446-8964</a></dd></div>
         <div><dt>비용</dt><dd>상담·감정 무료, 팔지 않아도 0원</dd></div>
       </dl>
+      <div class="map" id="map" role="region" aria-label="매장 위치 지도" hidden></div>
       <a class="btn btn-line wide" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C54%EA%B8%B8%206" target="_blank" rel="noopener">네이버 지도로 오시는 길<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a>
     </div>
   </div>
@@ -614,6 +790,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 /* 카카오톡 채널 1:1 채팅 주소 — 업체에서 채널 ID 받으면 여기만 바꾸면 됨 */
 var KAKAO_CHAT = 'https://pf.kakao.com/_CHANNEL_ID/chat';
+/* 네이버 지도: 네이버 클라우드 플랫폼 Maps의 Client ID를 넣으면 지도가 보여요.
+   비워 두면 지도 칸은 숨고 '네이버 지도로 오시는 길' 버튼만 남아요.
+   콘솔에서 사용 도메인을 bluejewelrysalon.com 으로 꼭 제한하세요. */
+var NAVER_MAP_KEY = 'inbe6u4wrc';
+(function(){
+  var box=document.getElementById('map'); if(!NAVER_MAP_KEY || !box) return;
+  function fail(){ box.hidden=true; }
+  window.navermap_authFailure=fail;
+  function draw(){
+    naver.maps.Service.geocode({query:'서울 강남구 압구정로54길 6'},function(st,res){
+      var a=st===naver.maps.Service.Status.OK && res.v2.addresses[0]; if(!a) return fail();
+      var pos=new naver.maps.LatLng(+a.y,+a.x);
+      var m=new naver.maps.Map(box,{center:pos,zoom:17,scrollWheel:false});
+      new naver.maps.Marker({position:pos,map:m,title:'더블루 THE BLUE'});
+    });
+  }
+  new IntersectionObserver(function(es,o){ if(!es[0].isIntersecting) return; o.disconnect();
+    box.hidden=false;
+    var s=document.createElement('script');
+    s.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(NAVER_MAP_KEY)+'&submodules=geocoder';
+    s.onload=function(){ if(naver.maps.Service) draw(); else naver.maps.onJSContentLoaded=draw; }; s.onerror=fail;
+    document.head.appendChild(s);
+  },{rootMargin:'300px'}).observe(box.parentNode);
+})();
 document.documentElement.classList.add('js');
 document.querySelectorAll('[data-kakao]').forEach(function(a){
   a.href = KAKAO_CHAT; a.target = '_blank'; a.rel = 'noopener';
@@ -628,6 +828,40 @@ var io = new IntersectionObserver(function(es){
   es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 }, {rootMargin: '0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+/* v6s: 순차 등장 번호, 빛 스윕, 숫자 올리기, 인트로 */
+document.querySelectorAll('.stg').forEach(function(ul){ [].forEach.call(ul.children,function(c,i){ c.style.setProperty('--i',i); }); });
+document.querySelectorAll('.steps li').forEach(function(li,i){ li.querySelector('.n').style.setProperty('--i',i); });
+document.querySelectorAll('.grid .ph, .dimg').forEach(function(el,i){ var s=document.createElement('i'); s.className='sheen'; s.setAttribute('aria-hidden','true'); s.style.setProperty('--i',i%4); el.appendChild(s); });
+var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+if (!reduce) {
+  var co = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      var el=e.target, to=+el.getAttribute('data-count'), t0=null, dur=1400;
+      function step(t){ if(!t0)t0=t; var k=Math.min((t-t0)/dur,1); el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ko-KR'); if(k<1)requestAnimationFrame(step); }
+      el.textContent='0'; requestAnimationFrame(step);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){ co.observe(el); });
+}
+/* v6u: 후기 피드 — 처음 3개를 보여 주고, 화면에 보이는 동안 3.2초마다 다음 후기를 아래에 붙임 */
+(function(){
+  var feed=document.querySelector('.feed'); if(!feed) return;
+  var ul=feed.querySelector('.talk'), pool=[].slice.call(ul.children), n=pool.length, i=0, timer=null, hold=false;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  function show(li, anim){ ul.appendChild(li); li.classList.remove('new'); if(anim){ void li.offsetWidth; li.classList.add('new'); } li.classList.add('on');
+    var on=ul.querySelectorAll('li.on'); if(on.length>6) on[0].classList.remove('on','new'); }
+  for(; i<3; i++) show(pool[i], false);
+  function tick(){ if(!hold){ show(pool[i % n], true); i++; } }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(!timer) timer=setInterval(tick,3200); } else { clearInterval(timer); timer=null; } }); },{threshold:.3}).observe(feed);
+  ['mouseenter','focusin'].forEach(function(ev){ feed.addEventListener(ev,function(){ hold=true; }); });
+  ['mouseleave','focusout'].forEach(function(ev){ feed.addEventListener(ev,function(){ hold=false; }); });
+})();
+var intro=document.querySelector('.intro');
+if (intro) {
+  try{ sessionStorage.setItem('tbIntro','1'); }catch(e){}
+  intro.addEventListener('click', function(){ intro.classList.add('out'); });
+}
 </script>
 <!-- 네이버 애널리틱스 -->
 <script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
