@@ -537,31 +537,31 @@ h1,h2:not(.vh){--gl:var(--ink);--gh:#7C93C9;background:linear-gradient(100deg,va
 @media (min-width:600px){.hq-frame{aspect-ratio:16/9}}
 @media (min-width:1024px){.hq{margin-top:28px}.hq-frame{aspect-ratio:auto;height:clamp(480px,42vw,720px)}.hq-frame::after{background:linear-gradient(180deg,var(--bg) 0,rgba(250,250,249,0) 16%,rgba(250,250,249,0) 58%,rgba(250,250,249,.72) 86%,var(--bg) 100%)}.store .st{margin-top:24px}}
 /* 오시는 길 창 */
-html:has(.way[open]){overflow:hidden}
-.way{border:0;padding:0;margin:0;inset:auto 0 0;width:100%;max-width:none;max-height:calc(100dvh - 40px);border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 -12px 40px rgba(24,25,27,.18)}
-.way[open]{display:flex;flex-direction:column;animation:wayUp .36s cubic-bezier(.22,.9,.3,1)}
-.way::backdrop{background:rgba(24,25,27,.55)}
-.way[open]::backdrop{animation:wayFade .36s ease}
+html:has(.wayd[open]){overflow:hidden}
+.wayd{border:0;padding:0;margin:0;inset:auto 0 0;width:100%;max-width:none;max-height:calc(100dvh - 40px);border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 -12px 40px rgba(24,25,27,.18)}
+.wayd[open]{display:flex;flex-direction:column;animation:wayUp .36s cubic-bezier(.22,.9,.3,1)}
+.wayd::backdrop{background:rgba(24,25,27,.55)}
+.wayd[open]::backdrop{animation:wayFade .36s ease}
 @keyframes wayUp{from{transform:translateY(100%)}}
 @keyframes wayFade{from{opacity:0}}
 @keyframes wayPop{from{opacity:0;transform:translateY(12px) scale(.98)}}
 .way-head{position:relative;flex:none;display:flex;justify-content:space-between;align-items:center;padding:20px 10px 8px 20px}
 .way-grip{position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:#D6D3CC}
-.way h2{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;font-weight:750;letter-spacing:-.03em;line-height:1.3;animation:none;background:none;color:var(--ink)}
+.wayd h2{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;font-weight:750;letter-spacing:-.03em;line-height:1.3;animation:none;background:none;color:var(--ink)}
 .way-close{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--ink);cursor:pointer}
 .way-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .way-body{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px calc(20px + env(safe-area-inset-bottom,0px))}
-.way .map{margin:0;height:220px;border:0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.way .info{margin:6px 0 16px}
-.way .info div{padding:11px 0;font-size:15px}
+.wayd .map{margin:0;height:220px;border:0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.wayd .info{margin:6px 0 16px}
+.wayd .info div{padding:11px 0;font-size:15px}
 .way-addr{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .way-addr span{word-break:keep-all}
 .copy{flex:none;height:30px;padding:0 10px;border:0;border-radius:6px;background:var(--bg2);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pair .btn,.way .btn-kakao{height:52px;font-size:15px;padding:0 10px}
-.way .btn-kakao{margin-top:8px}
+.pair .btn,.wayd .btn-kakao{height:52px;font-size:15px;padding:0 10px}
+.wayd .btn-kakao{margin-top:8px}
 @media (hover:hover){.way-close:hover,.copy:hover{background:var(--bg2)}.copy:hover{background:#E6E6E2}}
-@media (min-width:600px){.way{inset:0;margin:auto;width:min(480px,100% - 48px);height:fit-content;max-height:calc(100dvh - 64px);border-radius:12px;box-shadow:0 24px 64px rgba(24,25,27,.3)}.way[open]{animation:wayPop .28s cubic-bezier(.22,.9,.3,1)}.way-grip{display:none}.way-head{padding-top:14px}}
+@media (min-width:600px){.wayd{inset:0;margin:auto;width:min(480px,100% - 48px);height:fit-content;max-height:calc(100dvh - 64px);border-radius:12px;box-shadow:0 24px 64px rgba(24,25,27,.3)}.wayd[open]{animation:wayPop .28s cubic-bezier(.22,.9,.3,1)}.way-grip{display:none}.way-head{padding-top:14px}}
 @media (prefers-reduced-motion:reduce){.hq-slide,.hq-slide.prev,.hq-slide.on{filter:none}}
 
 /* ===== v6s: 애니메이션 (움직임 줄이기 설정 시 아래 reduce 규칙이 모두 끔) ===== */
@@ -846,7 +846,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><strong class="num"><span data-count="41">41</span>년</strong><span>압구정 같은 자리</span></li>
     </ul>
   </div>
-  <dialog class="way" id="way" aria-labelledby="way-t">
+  <dialog class="wayd" id="way" aria-labelledby="way-t">
     <div class="way-head"><span class="way-grip" aria-hidden="true"></span><h2 id="way-t">오시는 길</h2><button type="button" class="way-close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="way-body">
       <div class="map" id="map" role="region" aria-label="매장 위치 지도" hidden></div>
