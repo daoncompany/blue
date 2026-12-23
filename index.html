@@ -41,10 +41,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "url": "https://bluejewelrysalon.com/",
       "image": "https://bluejewelrysalon.com/og.jpg",
       "telephone": "+82-2-3446-8964",
-      "email": "skorea10@hotmail.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "압구정로54길 6 청룡빌딩 103호",
+        "streetAddress": "압구정로54길 6 청록빌딩 1층 104호",
         "addressLocality": "강남구",
         "addressRegion": "서울특별시",
         "postalCode": "06018",
@@ -161,7 +160,7 @@ a,button,summary{touch-action:manipulation}
 .hero-bg{display:block;width:100%;height:260px;object-fit:cover;object-position:60% 50%}
 .hero-in{position:relative;z-index:1;width:100%;padding-top:30px;padding-bottom:40px}
 .hero h1{font-size:31px}
-.h1-kw{display:block;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;font-size:15px;font-weight:600;line-height:1.4;color:var(--mute);margin-bottom:10px}
+.h1-kw{display:block;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;font-size:15px;font-weight:600;line-height:1.4;color:#5F6061;margin-bottom:10px}
 .lead{margin-top:12px;font-size:16px;color:var(--mute);max-width:30em}
 .cta{margin-top:22px;display:grid;grid-template-columns:1.55fr 1fr;gap:8px}
 .cta .btn{padding:0 10px}
@@ -175,7 +174,9 @@ a,button,summary{touch-action:manipulation}
 .cond-big{margin:0 -20px}
 .cond-big img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .tiles{list-style:none;margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tiles img{width:100%;aspect-ratio:239/486;object-fit:cover}
+.tiles .tph{display:block;overflow:hidden}
+.tiles img{width:100%;aspect-ratio:239/486;object-fit:cover;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.tiles li:hover img{transform:scale(1.1)}}
 .tiles b{display:block;margin-top:10px;font-size:15px;text-align:center}
 .note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:15.5px;color:var(--mute)}
 /* 후기 */
@@ -220,14 +221,28 @@ a,button,summary{touch-action:manipulation}
 /* 진행 상세 */
 .detail{background:var(--bg2)}
 .detail-in{margin-top:28px;display:grid;gap:32px}
-.chat{background:#B2C7DA;border-radius:14px;overflow:hidden}
-.chat-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(255,255,255,.35)}
+.chat{background:#B2C7DA;border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.chat-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);position:relative;z-index:2}
 .cav{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .cav img{width:26px}
 .chat-top b{display:block;font-size:15px;line-height:1.3}
 .chat-top span{font-size:13.5px;color:var(--mute)}
 .chat-top em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;padding:3px 8px;border:1px solid rgba(24,25,27,.35);color:var(--mute)}
 .msgs{padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px}
+.js .chat{height:520px}
+.js .chat .msgs{flex:1;min-height:0;overflow:hidden;justify-content:flex-end;margin-top:-64px;padding-top:78px}
+.js .chat .m{display:none}
+.js .chat .m.on{display:block}.js .chat .m.pics.on{display:grid}
+.lnk{padding:10px 10px 10px!important;width:78%}
+.lnk p{padding:0 3px 8px}
+.lp{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;color:inherit;text-decoration:none;background:#fff}
+.lp img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.lp b{display:block;padding:8px 10px 0;font-size:14.5px;line-height:1.35}
+.lp span{display:block;padding:2px 10px 0;font-size:13px;color:var(--mute);line-height:1.4}
+.lp i{display:block;padding:4px 10px 9px;font-style:normal;font-size:12px;color:var(--mute)}
+.replay{position:absolute;right:12px;bottom:12px;z-index:3;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer}
+.replay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover){.replay:hover{background:#fff}}
 .m{max-width:82%;padding:10px 13px;border-radius:14px;font-size:15.5px;line-height:1.5}
 .m.me{align-self:flex-end;background:#FEE500;color:#191600}
 .m.you{align-self:flex-start;background:#fff}
@@ -236,7 +251,8 @@ a,button,summary{touch-action:manipulation}
 .steps{list-style:none}
 .steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
 .steps li:first-child{padding-top:0}
-.steps .n{width:40px;height:40px;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:17px}
+.steps .n{width:40px;height:40px;border:1px solid var(--accent);background:#fff;color:var(--accent);display:grid;place-items:center;font-size:17px;transition:background .4s,color .4s}
+.steps .n.lit{background:var(--accent);color:#fff}
 .steps h3{font-size:17px;line-height:1.4}
 .steps p{font-size:15px;margin-top:2px;color:var(--mute)}
 /* 촬영 가이드 */
@@ -361,7 +377,9 @@ a,button,summary{touch-action:manipulation}
   .grid span{font-size:14px}
   .brands{margin-top:40px;font-size:21px}
   .states li{font-size:15px}
-  .detail-in{grid-template-columns:.9fr 1.1fr;gap:64px;margin-top:44px;align-items:start}
+  .detail-in{grid-template-columns:.9fr 1.1fr;gap:64px;margin-top:44px;align-items:stretch}
+  .js .chat{height:auto;min-height:520px}
+  .js .chat .msgs{flex-basis:0}
   .m{font-size:15.5px}
   .steps h3{font-size:19px}
   .steps p{font-size:15.5px}
@@ -390,7 +408,7 @@ a,button,summary{touch-action:manipulation}
 /* ===== v6s: 자료 칸(예시) ===== */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ex{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:0;padding:1px 6px;border:1px dashed #B4483A;color:#B4483A;vertical-align:1px;margin-left:4px;font-family:"Pretendard Variable",Pretendard,sans-serif}
-.gild{font-style:normal;background:linear-gradient(100deg,var(--ink) 0 38%,#7C93C9 50%,var(--ink) 62% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2:not(.vh){--gl:var(--ink);--gh:#7C93C9;background:linear-gradient(100deg,var(--gl) 0 38%,var(--gh) 50%,var(--gl) 62% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 .cmp{margin-top:20px;background:#fff;border:1px solid var(--line);padding:14px 16px 16px;max-width:440px}
 .cmp-h{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .cmp-h b{font-size:15px}.cmp-h span{font-size:13.5px;color:var(--mute)}.cmp-h .ex{margin-left:auto}
@@ -399,7 +417,6 @@ a,button,summary{touch-action:manipulation}
 .cmp-r small{font-size:13px;margin-left:2px;font-family:"Pretendard Variable",Pretendard,sans-serif;color:var(--mute)}
 .cmp-r.me{color:var(--accent);font-weight:700}.cmp-r.me strong{font-size:28px;color:var(--accent)}
 .cmp-d{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:4px 10px}
-.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
 .st{list-style:none;display:grid;grid-template-columns:1fr 1fr}
 .st li{padding:24px 6px 22px;text-align:center}
 .st li:nth-child(odd){border-right:1px solid var(--line)}
@@ -420,10 +437,18 @@ a,button,summary{touch-action:manipulation}
 .dtx strong span{font-size:inherit;color:inherit}
 .dtx strong small{font-size:15px;margin-left:3px;font-family:"Pretendard Variable",Pretendard,sans-serif}
 .dtx em{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:var(--mute)}
-.deal-list{list-style:none;background:#fff;border:1px solid var(--line)}
-.deal-list li{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 14px}
+.deal-win{background:#fff;border:1px solid var(--line);height:calc(var(--rh) * 4);overflow:hidden;--rh:72px}
+.deal-list{list-style:none}
+.deal-list.go{transition:transform .6s cubic-bezier(.65,0,.35,1);transform:translateY(calc(var(--rh) * -1))}
+.phx{display:grid;place-items:center;width:100%;height:100%;background:repeating-linear-gradient(135deg,#ECECE8 0 10px,#F3F3F0 10px 20px);color:var(--mute);font-size:12px;text-align:center}
+.dimg .phx{aspect-ratio:16/10;height:auto;font-size:14px}
+.dimg .phx{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.dimg .phx::before{content:attr(data-cat);font-weight:700;color:var(--ink)}
+.deal-top .dimg,.deal-top .dtx{transition:opacity .35s}
+.deal-top.swap .dimg,.deal-top.swap .dtx{opacity:0}
+.deal-list li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;height:var(--rh);padding:0 14px}
 .deal-list li+li{border-top:1px solid var(--line)}
-.deal-list img{width:56px;height:56px;object-fit:cover}
+.deal-list .phx{display:grid;width:48px;height:48px;font-size:12px}
 .deal-list span{display:block;font-size:13px;color:var(--mute)}.deal-list b{display:block;font-size:15px;line-height:1.35}
 .deal-list p{text-align:right;font-weight:700;font-size:16px;white-space:nowrap}
 .deal-list p em{display:block;font-style:normal;font-weight:400;font-size:12.5px;color:var(--mute)}
@@ -437,8 +462,9 @@ a,button,summary{touch-action:manipulation}
   .st strong{font-size:40px}.st li{padding:36px 8px 32px}
   .deal-in{grid-template-columns:1.15fr 1fr;align-items:stretch}
   .deal-top{grid-template-columns:1fr}
-  .dimg img{aspect-ratio:16/9}
-  .deal-list li{padding:16px 18px}
+  .dimg .phx{aspect-ratio:16/9}
+  .deal-win{--rh:80px;height:auto;min-height:calc(var(--rh) * 5)}
+  .deal-list li{padding:0 18px}
 }
 
 
@@ -459,7 +485,7 @@ a,button,summary{touch-action:manipulation}
 .talk p{background:#fff;border:1px solid var(--line);padding:13px 15px;border-radius:4px 16px 16px 16px;font-size:16px;line-height:1.6}
 .talk li.r p{border-radius:16px 4px 16px 16px}
 @media (min-width:1024px){
-  .feed{max-width:860px;height:520px;margin-top:40px}
+  .feed{max-width:860px;height:520px;margin:40px auto 0}
   .talk{gap:22px}
   .talk li{max-width:76%;grid-template-columns:48px 1fr}
   .talk li.r{grid-template-columns:1fr 48px}
@@ -468,23 +494,99 @@ a,button,summary{touch-action:manipulation}
 }
 @media (prefers-reduced-motion:reduce){.js .feed{overflow:auto;display:block;-webkit-mask-image:none;mask-image:none}.js .feed .talk li{display:grid}}
 
+
+/* ===== v6x: 오시는 길 (로얄럭스 플래그십 스토어 구성) ===== */
+.store{overflow-x:clip}
+.store .sub{margin-bottom:0}
+.hq{position:relative;margin-top:16px}
+.hq-frame{position:relative;margin-inline:calc(50% - 50vw);aspect-ratio:4/5;overflow:hidden;background:var(--bg2);isolation:isolate;touch-action:pan-y pinch-zoom}
+.hq-slide{position:absolute;inset:0;opacity:0;filter:blur(14px);visibility:hidden}
+.hq-slide.prev{z-index:1;opacity:1;filter:blur(5px);visibility:visible;transition:filter 1.4s}
+.hq-slide.on{z-index:2;opacity:1;filter:blur(0);visibility:visible;transition:opacity 1.3s cubic-bezier(.4,0,.2,1),filter 1.7s cubic-bezier(.16,.8,.24,1)}
+.hq-slide picture,.hq-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.hq-slide:first-child img{object-position:50% 0}
+.hq-slide.on img,.hq-slide.prev img{animation:hqPush 8.4s cubic-bezier(.32,.2,.5,1) both}
+.hq:not(.run) .hq-slide.on img{animation-play-state:paused}
+@keyframes hqPush{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hq-frame::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0,rgba(250,250,249,0) 15%,rgba(250,250,249,0) 56%,rgba(250,250,249,.72) 84%,var(--bg) 100%)}
+.hq-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:8px}
+.hq-way{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 16px;border:0;border-radius:20px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:background .2s,box-shadow .2s}
+.hq-way svg{width:14px;height:14px;color:var(--accent);transition:transform .2s}
+.hq-ctrl{display:flex;align-items:center;gap:2px}
+.hq-arrow,.hq-play{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--ink);cursor:pointer;transition:background .2s}
+.hq-arrow{box-shadow:inset 0 0 0 1px rgba(24,25,27,.35)}
+.hq-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hq-play svg{width:16px;height:16px;fill:currentColor}
+.hq-play .ic-play,.hq.paused .hq-play .ic-pause{display:none}.hq.paused .hq-play .ic-play{display:inline}
+.hq-dots{display:flex;align-items:center;margin-inline:4px}
+.hq-dots button{position:relative;width:24px;height:36px;padding:0;border:0;background:none;cursor:pointer;transition:width .35s cubic-bezier(.22,.8,.24,1)}
+.hq-dots button::before,.hq-dots button i{content:"";position:absolute;left:9px;right:9px;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:rgba(24,25,27,.28)}
+.hq-dots button.on{width:38px}
+.hq-dots button.on::before{background:rgba(24,25,27,.14)}
+.hq-dots button i{display:none;background:var(--accent)}
+.hq-dots button.on i{display:block;animation:hqGauge 5.65s linear .35s both}
+.hq:not(.run) .hq-dots button.on i{animation-play-state:paused}
+@keyframes hqGauge{from{clip-path:inset(0 calc(100% - 6px) 0 0 round 3px)}to{clip-path:inset(0 round 3px)}}
+.hq-way:focus-visible,.hq-arrow:focus-visible,.hq-play:focus-visible,.hq-dots button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover){.hq-way:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--accent)}.hq-way:hover svg{transform:translateX(2px)}.hq-arrow:hover,.hq-play:hover{background:rgba(24,25,27,.07)}}
+.store .st{margin-top:12px}
+.store .st li:nth-child(1){--lit:.15s}.store .st li:nth-child(2){--lit:.5s}.store .st li:nth-child(3){--lit:.85s}.store .st li:nth-child(4){--lit:1.2s}
+.js .store .st.in strong{animation:stLit 1.1s ease var(--lit,0s) both}
+@keyframes stLit{0%{color:#B4BAC8;text-shadow:0 0 0 rgba(46,67,114,0)}28%{color:#6F86C4;text-shadow:0 0 18px rgba(46,67,114,.35)}100%{color:var(--accent);text-shadow:0 0 18px rgba(46,67,114,0)}}
+@media (min-width:600px){.hq-frame{aspect-ratio:16/9}}
+@media (min-width:1024px){.hq{margin-top:28px}.hq-frame{aspect-ratio:auto;height:clamp(480px,42vw,720px)}.hq-frame::after{background:linear-gradient(180deg,var(--bg) 0,rgba(250,250,249,0) 16%,rgba(250,250,249,0) 58%,rgba(250,250,249,.72) 86%,var(--bg) 100%)}.store .st{margin-top:24px}}
+/* 오시는 길 창 */
+html:has(.way[open]){overflow:hidden}
+.way{border:0;padding:0;margin:0;inset:auto 0 0;width:100%;max-width:none;max-height:calc(100dvh - 40px);border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 -12px 40px rgba(24,25,27,.18)}
+.way[open]{display:flex;flex-direction:column;animation:wayUp .36s cubic-bezier(.22,.9,.3,1)}
+.way::backdrop{background:rgba(24,25,27,.55)}
+.way[open]::backdrop{animation:wayFade .36s ease}
+@keyframes wayUp{from{transform:translateY(100%)}}
+@keyframes wayFade{from{opacity:0}}
+@keyframes wayPop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.way-head{position:relative;flex:none;display:flex;justify-content:space-between;align-items:center;padding:20px 10px 8px 20px}
+.way-grip{position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:#D6D3CC}
+.way h2{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;font-weight:750;letter-spacing:-.03em;line-height:1.3;animation:none;background:none;color:var(--ink)}
+.way-close{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.way-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.way-body{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.way .map{margin:0;height:220px;border:0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.way .info{margin:6px 0 16px}
+.way .info div{padding:11px 0;font-size:15px}
+.way-addr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.way-addr span{word-break:keep-all}
+.copy{flex:none;height:30px;padding:0 10px;border:0;border-radius:6px;background:var(--bg2);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair .btn,.way .btn-kakao{height:52px;font-size:15px;padding:0 10px}
+.way .btn-kakao{margin-top:8px}
+@media (hover:hover){.way-close:hover,.copy:hover{background:var(--bg2)}.copy:hover{background:#E6E6E2}}
+@media (min-width:600px){.way{inset:0;margin:auto;width:min(480px,100% - 48px);height:fit-content;max-height:calc(100dvh - 64px);border-radius:12px;box-shadow:0 24px 64px rgba(24,25,27,.3)}.way[open]{animation:wayPop .28s cubic-bezier(.22,.9,.3,1)}.way-grip{display:none}.way-head{padding-top:14px}}
+@media (prefers-reduced-motion:reduce){.hq-slide,.hq-slide.prev,.hq-slide.on{filter:none}}
+
 /* ===== v6s: 애니메이션 (움직임 줄이기 설정 시 아래 reduce 규칙이 모두 끔) ===== */
 .intro{display:none}
 .js:not(.no-intro) .intro{display:grid;position:fixed;inset:0;z-index:200;place-items:center;background:var(--bg);animation:introOut .55s ease 1.75s forwards;cursor:pointer}
 .intro-in{display:grid;justify-items:center;gap:6px}
-.intro-in img{width:62px;animation:introPop .7s cubic-bezier(.16,1,.3,1) .1s both}
+.bf{position:relative;display:flex;width:62px;height:49px;perspective:260px;animation:bfIn .6s ease .05s both,bfFloat 1.7s ease-in-out .05s both}
+.bf i{width:31px;height:49px;background:url(img/logo-mark.png) no-repeat;background-size:62px 49px;animation:flapL .5s ease-in-out .15s 3}
+.bf .wl{background-position:0 0;transform-origin:100% 50%}
+.bf .wr{background-position:-31px 0;transform-origin:0 50%;animation-name:flapR}
+@keyframes flapL{50%{transform:rotateY(68deg)}}
+@keyframes flapR{50%{transform:rotateY(-68deg)}}
+@keyframes bfIn{from{opacity:0}}
+@keyframes bfFloat{from{transform:translateY(10px)}}
 .intro-in b{font-size:22px;letter-spacing:.34em;margin-right:-.34em;animation:introTrack 1.1s cubic-bezier(.16,1,.3,1) .25s both}
 .intro-in span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--accent);animation:fadeUp .7s ease .6s both}
 .intro-line{display:block;width:120px;height:1px;background:var(--accent);margin-top:10px;transform-origin:left;animation:lineGrow .9s cubic-bezier(.16,1,.3,1) .7s both}
 .intro.out{animation:introOut .35s ease forwards}
 @keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}
-@keyframes introPop{from{opacity:0;transform:scale(.6) rotate(-8deg)}}
 @keyframes introTrack{from{opacity:0;letter-spacing:.9em}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
 @keyframes lineGrow{from{transform:scaleX(0)}}
 .hero-bg{animation:dolly 8s cubic-bezier(.16,1,.3,1) both}
 @keyframes dolly{from{transform:scale(1.09)}}
-.gild{animation:gild 3.4s ease-in-out 1.2s infinite}
+h1,h2:not(.vh){animation:gild 3.4s ease-in-out 1.2s infinite}
+.final h2{--gl:#fff;--gh:#A9BCE6}
 @keyframes gild{0%{background-position:100% 0}55%,100%{background-position:0 0}}
 .js .cmp{opacity:0;transform:translateY(14px);animation:fadeUp2 .8s cubic-bezier(.16,1,.3,1) .5s forwards}
 .js:not(.no-intro) .cmp{animation-delay:2.1s}
@@ -500,21 +602,16 @@ a,button,summary{touch-action:manipulation}
 .sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-130%)}
 .in .sheen{animation:sweep 1.3s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--i,0)*120ms + .5s)}
 @keyframes sweep{to{transform:translateX(130%)}}
-.js .chat .m{opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right}
-.js .chat .m.you{transform-origin:bottom left}
-.chat.in .m{animation:msgIn .45s cubic-bezier(.16,1,.3,1) forwards}
-.chat.in .m:nth-child(1){animation-delay:.3s}.chat.in .m:nth-child(2){animation-delay:.9s}
-.chat.in .m:nth-child(3){animation-delay:2s}.chat.in .m:nth-child(4){animation-delay:2.9s}
-@keyframes msgIn{to{opacity:1;transform:none}}
-.steps.in .n{animation:lit .5s ease forwards;animation-delay:calc(var(--i,0)*.45s + .4s)}
-@keyframes lit{to{background:var(--accent);color:#fff}}
+.js .chat .m.on{animation:msgIn .45s cubic-bezier(.16,1,.3,1) both;transform-origin:bottom right}
+.js .chat .m.you.on{transform-origin:bottom left}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
 .live::after{animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{opacity:.7;transform:scale(.5)}100%{opacity:0;transform:scale(1.5)}}
-.deal-top.in .dtx strong{animation:pop .5s cubic-bezier(.34,1.56,.64,1) .2s both}
+.deal-top.in:not(.swap) .dtx strong{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
 .final .btn-kakao{position:relative}
 .final .btn-kakao::after{content:"";position:absolute;inset:0;border:2px solid #FEE500;opacity:0;animation:halo 2.6s ease-out 1s infinite}
 @keyframes halo{0%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.12,1.35)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.js .stg>*,.js .chat .m,.js .cmp{opacity:1;transform:none}.intro{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.js .stg>*,.js .cmp{opacity:1;transform:none}.js .chat{height:auto}.js .chat .msgs{margin-top:0;padding-top:14px}.js .chat .m{display:block}.js .chat .m.pics{display:grid}.intro{display:none!important}}
 </style>
 </head>
 <body>
@@ -529,7 +626,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 </svg>
-<div class="intro" aria-hidden="true"><div class="intro-in"><img src="img/logo-mark.png" width="62" height="49" alt=""><b>THE BLUE</b><span>Since 1985, Apgujeong</span><i class="intro-line"></i></div></div>
+<div class="intro" aria-hidden="true"><div class="intro-in"><div class="bf"><i class="wl"></i><i class="wr"></i></div><b>THE BLUE</b><span>Since 1985, Apgujeong</span><i class="intro-line"></i></div></div>
 <header class="hd">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="더블루 THE BLUE 처음으로"><img src="img/logo-mark.png" width="62" height="49" alt=""><span class="wm" translate="no">THE BLUE</span></a>
@@ -544,7 +641,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <img class="hero-bg" src="img/store_white_1200.webp" srcset="img/store_white_800.webp 800w, img/store_white_1200.webp 1200w, img/store_white_1800.webp 1800w" sizes="100vw" width="2184" height="1092" alt="더블루 주얼리 살롱 매장 내부" fetchpriority="high">
   <div class="wrap hero-in">
     <p class="script">Since 1985, Apgujeong</p>
-    <h1 id="hero-t"><span class="h1-kw">압구정 명품시계·다이아·금 매입</span>사진 네 장이면<br><span class="nw"><em class="gild">매입가</em>를 안내해 드려요</span></h1>
+    <h1 id="hero-t"><span class="h1-kw">압구정 명품시계·다이아·금 매입</span>사진 네 장이면<br><span class="nw">매입가를 안내해 드려요</span></h1>
     <p class="lead">미국 GIA를 졸업한 감정사가 시계·다이아·금을 직접 보고 매입가를 안내해요.</p>
     <div class="cta">
       <a class="btn btn-kakao" data-kakao="hero" href="#"><svg class="kk" aria-hidden="true"><use href="#i-kakao"/></svg>카톡으로 사진 보내기</a>
@@ -578,18 +675,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- 예시값: 업체 실제 수치로 교체 (41년은 1985년 기준 계산값) -->
-<section class="stats" aria-labelledby="sa-t">
-  <div class="wrap">
-    <h2 id="sa-t" class="vh">더블루 매입 실적</h2>
-    <ul class="st rv stg">
-      <li><strong class="num"><span data-count="12400">12,400</span>건</strong><span>누적 매입 <i class="ex">예시</i></span></li>
-      <li><strong class="num"><span data-count="18">18</span>분</strong><span>평균 견적 회신 <i class="ex">예시</i></span></li>
-      <li><strong class="num"><span data-count="74">74</span>%</strong><span>다시 찾는 고객 <i class="ex">예시</i></span></li>
-      <li><strong class="num"><span data-count="41">41</span>년</strong><span>압구정 같은 자리</span></li>
-    </ul>
-  </div>
-</section>
-
 <section class="sec cond" id="cond" aria-labelledby="cd-t">
   <div class="wrap cond-in">
     <figure class="cond-big rv"><img src="img/v6_ring1_tall.webp" width="660" height="720" alt="벨벳 위에 놓인 금반지" loading="lazy"></figure>
@@ -597,9 +682,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 id="cd-t">이것도 매입되나요?</h2>
       <p class="sub">보증서·감정서가 없어도, 망가진 금도 매입해요.</p>
       <ul class="tiles">
-        <li><img src="img/earring_2.webp" width="700" height="1253" alt="짝을 잃은 금 귀걸이" loading="lazy"><b>짝 잃은 귀걸이</b></li>
-        <li><img src="img/chain_2.webp" width="700" height="1253" alt="끊어진 금 팔찌" loading="lazy"><b>끊어진 팔찌</b></li>
-        <li><img src="img/ring_crush_2.webp" width="900" height="900" alt="찌그러진 금반지" loading="lazy"><b>찌그러진 반지</b></li>
+        <li><span class="tph"><img src="img/earring_2.webp" width="700" height="1253" alt="짝을 잃은 금 귀걸이" loading="lazy"></span><b>짝 잃은 귀걸이</b></li>
+        <li><span class="tph"><img src="img/chain_2.webp" width="700" height="1253" alt="끊어진 금 팔찌" loading="lazy"></span><b>끊어진 팔찌</b></li>
+        <li><span class="tph"><img src="img/ring_crush_2.webp" width="900" height="900" alt="찌그러진 금반지" loading="lazy"></span><b>찌그러진 반지</b></li>
       </ul>
       <p class="note">감정서 없는 다이아, 보증서 없는 명품 시계도 <span class=nw>감정해 드려요.</span></p>
       <ul class="states"><li>보증서 없음</li><li>구성품 없음</li><li>한쪽만 남은 귀걸이</li><li>끊어진 팔찌·목걸이</li><li>감정서 없는 다이아</li><li>오래된 시계</li><li>멈춘 시계</li><li>각인이 흐린 금</li></ul>
@@ -645,13 +730,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 id="dl-t"><span class="live" aria-hidden="true"></span>최근 매입 완료</h2>
     <p class="sub">고객님 동의를 받은 거래만 올려요. <i class="ex">예시</i></p>
     <div class="deal-in">
-      <div class="deal-top rv"><div class="dimg"><img src="img/watch_tank_2.webp" width="1152" height="864" alt="까르띠에 탱크 시계" loading="lazy"></div><div class="dtx"><span>까르띠에</span><b>탱크 머스트 라지</b><strong class="num"><span data-count="412">412</span><small>만원</small></strong><em>2시간 전 매입 완료</em></div></div>
-      <ul class="deal-list rv stg">
-        <li><img src="img/diamond.webp" width="1152" height="864" alt="" loading="lazy"><div><span>다이아몬드</span><b>1.02캐럿 나석</b></div><p class="num">620만원<em>35분 전</em></p></li>
-        <li><img src="img/ring_crush_2.webp" width="900" height="900" alt="" loading="lazy"><div><span>금</span><b>18K 반지 12.4g</b></div><p class="num">98만원<em>1시간 전</em></p></li>
-        <li><img src="img/chain_2.webp" width="700" height="1253" alt="" loading="lazy"><div><span>금</span><b>14K 체인 팔찌 15g</b></div><p class="num">72만원<em>3시간 전</em></p></li>
-        <li><img src="img/earring_2.webp" width="700" height="1253" alt="" loading="lazy"><div><span>주얼리</span><b>18K 귀걸이 한 짝</b></div><p class="num">41만원<em>5시간 전</em></p></li>
-      </ul>
+      <!-- 예시값: 매입 내역 40건은 아래 스크립트 DEALS 목록에 있어요. 사진은 영역만 잡아 둠 -->
+      <div class="deal-top rv" aria-live="polite"><div class="dimg"><span class="phx" data-cat="명품 시계">사진 영역</span></div><div class="dtx"><span>명품 시계</span><b>까르띠에 탱크 머스트 라지</b><strong class="num">412<small>만원</small></strong><em>매입 완료</em></div></div>
+      <div class="deal-win rv"><ul class="deal-list"></ul></div>
     </div>
   </div>
 </section>
@@ -685,11 +766,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="chat rv" role="figure" aria-label="카카오톡 상담 예시">
         <div class="chat-top"><span class="cav"><img src="img/logo-mark.png" width="62" height="49" alt=""></span><div><b>더블루 THE BLUE</b><span>감정사가 직접 답장해요</span></div><em>상담 예시</em></div>
         <div class="msgs">
-          <p class="m me">금반지인데 매입되나요?</p>
+          <p class="m me" data-step="1">금반지인데 매입되나요?</p>
           <div class="m me pics" role="group" aria-label="보낸 사진 2장"><img src="img/v6_ring1_tall.webp" width="660" height="720" alt=""><img src="img/v6_ring1_wide.webp" width="1080" height="400" alt=""></div>
-          <p class="m you">사진 잘 받았어요. 안쪽 각인이 보이게 <span class=nw>한 장만</span> 더 보내주시면 예상 매입가 바로 안내드릴게요.</p>
+          <p class="m you" data-step="2">사진 잘 받았어요. 안쪽 각인이 보이게 <span class=nw>한 장만</span> 더 보내주시면 예상 매입가 바로 안내드릴게요.</p>
           <p class="m you">방문하시면 그 자리에서 감정하고 당일 정산해 드려요.</p>
+          <p class="m me" data-step="3">오늘 1시 반 방문해도 될까요?</p>
+          <div class="m you lnk"><p>네 그럼요.</p><a class="lp" href="https://map.naver.com/p/entry/place/297307265" target="_blank" rel="noopener"><img src="img/map_preview.webp" width="600" height="301" alt="더블루 매장 위치 네이버 지도" loading="lazy"><b>더블루 THE BLUE : 네이버 지도</b><span>서울 강남구 압구정로54길 6 청록빌딩 1층 104호</span><i>map.naver.com</i></a></div>
         </div>
+        <button type="button" class="replay" hidden>다시 보기</button>
       </div>
       <ol class="steps rv stg">
         <li><b class="n num">1</b><div><h3>카톡으로 사진 네 장 전송</h3><p>정면·옆면·로고·시리얼 번호만 보내시면 돼요.</p></div></li>
@@ -735,22 +819,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <section class="sec store" id="store" aria-labelledby="st-t">
-  <div class="wrap store-in">
-    <div>
-      <h2 id="st-t">1985년부터 같은 자리,<br>압구정 신사동 살롱</h2>
-      <p class="sub">매장에 오셔도, 택배로 보내셔도 같은 감정사가 감정해요.</p>
+  <div class="wrap">
+    <h2 id="st-t">1985년부터 같은 자리,<br>압구정 신사동 살롱</h2>
+    <p class="sub">매장에 오셔도, 택배로 보내셔도 같은 감정사가 감정해요.</p>
+    <div class="hq" role="region" aria-roledescription="carousel" aria-label="더블루 매장 사진">
+      <div class="hq-frame">
+        <div class="hq-slide on"><picture><source media="(min-width:600px)" srcset="img/way_front_w.webp" width="1152" height="648"><img src="img/way_front_m.webp" width="691" height="864" alt="압구정 더블루 매장 정면. 검은 대리석 외벽에 금색 BLUE 간판과 진열창이 있습니다." loading="lazy"></picture></div>
+        <div class="hq-slide"><picture><source media="(min-width:600px)" srcset="img/way_brand_w.webp" width="1600" height="900"><img src="img/way_brand_m.webp" width="800" height="1000" alt="매장 유리에 붙은 금색 브랜드 명판. 피아제, 프랭크 뮬러, 바쉐론 콘스탄틴, 까르띠에." loading="lazy"></picture></div>
+        <div class="hq-slide"><picture><source media="(min-width:600px)" srcset="img/way_since_w.webp" width="1600" height="900"><img src="img/way_since_m.webp" width="800" height="1000" alt="매장 유리의 금색 문구. fine jewelry BLUE, SINCE 1985, THANK YOU for coming." loading="lazy"></picture></div>
+      </div>
+      <div class="hq-bar">
+        <button type="button" class="hq-way" aria-haspopup="dialog" aria-controls="way">오시는 길<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
+        <div class="hq-ctrl">
+          <button type="button" class="hq-arrow" data-d="-1" aria-label="이전 사진"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <div class="hq-dots"><button type="button" class="on" aria-label="1번 사진" aria-current="true"><i></i></button><button type="button" aria-label="2번 사진"><i></i></button><button type="button" aria-label="3번 사진"><i></i></button></div>
+          <button type="button" class="hq-arrow" data-d="1" aria-label="다음 사진"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          <button type="button" class="hq-play" aria-label="자동 넘김 멈추기"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ic-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="ic-play" d="M4.5 2.5v11l9-5.5z"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div>
+    <ul class="st rv stg" aria-label="더블루 매입 실적">
+      <li><strong class="num"><span data-count="12400">12,400</span>건</strong><span>누적 매입 <i class="ex">예시</i></span></li>
+      <li><strong class="num"><span data-count="18">18</span>분</strong><span>평균 견적 회신 <i class="ex">예시</i></span></li>
+      <li><strong class="num"><span data-count="74">74</span>%</strong><span>다시 찾는 고객 <i class="ex">예시</i></span></li>
+      <li><strong class="num"><span data-count="41">41</span>년</strong><span>압구정 같은 자리</span></li>
+    </ul>
+  </div>
+  <dialog class="way" id="way" aria-labelledby="way-t">
+    <div class="way-head"><span class="way-grip" aria-hidden="true"></span><h2 id="way-t">오시는 길</h2><button type="button" class="way-close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="way-body">
+      <div class="map" id="map" role="region" aria-label="매장 위치 지도" hidden></div>
       <dl class="info">
-        <div><dt>주소</dt><dd>서울 강남구 압구정로54길 6<br>청룡빌딩 103호</dd></div>
+        <div><dt>주소</dt><dd class="way-addr"><span>서울 강남구 압구정로54길 6 청록빌딩 1층 104호</span><button type="button" class="copy">복사</button></dd></div>
+        <div><dt>찾아오기</dt><dd>압구정로데오역 6번 출구로 나와 영양센터 골목으로 들어오시면 바로 보여요.</dd></div>
+        <div><dt>주차</dt><dd>주차·발렛 가능</dd></div>
         <div><dt>영업시간</dt><dd>월~금 10:00~19:00<br>토 10:00~17:00, 일요일 휴무</dd></div>
-        <div><dt>전화</dt><dd><a class="num" href="tel:0234468964">02-3446-8964</a></dd></div>
         <div><dt>비용</dt><dd>상담·감정 무료, 팔지 않아도 0원</dd></div>
       </dl>
-      <div class="map" id="map" role="region" aria-label="매장 위치 지도" hidden></div>
-      <a class="btn btn-line wide" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C54%EA%B8%B8%206" target="_blank" rel="noopener">네이버 지도로 오시는 길<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <div class="pair"><a class="btn btn-line" href="https://map.naver.com/p/entry/place/297307265" target="_blank" rel="noopener">네이버 지도</a><a class="btn btn-line" href="tel:0234468964"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>전화 상담</a></div>
+      <a class="btn btn-kakao wide" data-kakao="way" href="#"><svg class="kk" aria-hidden="true"><use href="#i-kakao"/></svg>카톡으로 방문 예약</a>
     </div>
-  </div>
+  </dialog>
 </section>
 
 <section class="sec faq-s" id="faq" aria-labelledby="fq-t">
@@ -780,7 +889,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <span class="wm" translate="no">THE BLUE</span>
     <p class="links">롤렉스 매입 · 까르띠에 매입 · 오메가 매입 · 다이아몬드 매입 · 티파니 매입 · 반클리프 매입 · 금 매입 · 골드바 매입</p>
-    <address>상호 더블루(The Blue) · 대표 김종승 · <span class="nw">사업자등록번호 211-01-87448</span><br>통신판매업 신고 2017-서울강남-03150<br>(06018) 서울특별시 강남구 압구정로54길 6 (신사동) 103호<br>전화 02-3446-8964 · 이메일 skorea10@hotmail.com</address>
+    <address>상호 더블루(The Blue) · 대표 김종승 · <span class="nw">사업자등록번호 211-01-87448</span><br>통신판매업 신고 2017-서울강남-03150<br>(06018) 서울특별시 강남구 압구정로54길 6 <span class="nw">청록빌딩 1층 104호</span><br>전화 02-3446-8964</address>
     <p class="daon">© 2026 ㈜다온닷컴. All rights reserved.</p>
   </div>
 </footer>
@@ -830,7 +939,6 @@ var io = new IntersectionObserver(function(es){
 document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 /* v6s: 순차 등장 번호, 빛 스윕, 숫자 올리기, 인트로 */
 document.querySelectorAll('.stg').forEach(function(ul){ [].forEach.call(ul.children,function(c,i){ c.style.setProperty('--i',i); }); });
-document.querySelectorAll('.steps li').forEach(function(li,i){ li.querySelector('.n').style.setProperty('--i',i); });
 document.querySelectorAll('.grid .ph, .dimg').forEach(function(el,i){ var s=document.createElement('i'); s.className='sheen'; s.setAttribute('aria-hidden','true'); s.style.setProperty('--i',i%4); el.appendChild(s); });
 var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if (!reduce) {
@@ -844,6 +952,80 @@ if (!reduce) {
   }, {threshold:.6});
   document.querySelectorAll('[data-count]').forEach(function(el){ co.observe(el); });
 }
+
+
+/* v6x: 매장 사진 슬라이드 + 오시는 길 창 */
+(function(){
+  var hq=document.querySelector('.hq'); if(!hq) return;
+  var sl=[].slice.call(hq.querySelectorAll('.hq-slide')), dots=[].slice.call(hq.querySelectorAll('.hq-dots button')), i=0, t=null, vis=false;
+  var on=!matchMedia('(prefers-reduced-motion:reduce)').matches, play=hq.querySelector('.hq-play');
+  function state(){ hq.classList.toggle('run',on&&vis); hq.classList.toggle('paused',!on); play.setAttribute('aria-label',on?'자동 넘김 멈추기':'자동 넘김 시작'); clearTimeout(t); if(on&&vis) t=setTimeout(function(){go(i+1)},6000); }
+  function go(n){ var p=i; i=(n+sl.length)%sl.length; if(p!==i){ sl.forEach(function(s){s.classList.remove('prev')}); sl[p].classList.remove('on'); sl[p].classList.add('prev'); sl[i].classList.add('on');
+      dots.forEach(function(d,k){ d.classList.toggle('on',k===i); if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); } state(); }
+  hq.querySelectorAll('.hq-arrow').forEach(function(b){ b.addEventListener('click',function(){ go(i+(+b.getAttribute('data-d'))); }); });
+  dots.forEach(function(d,k){ d.addEventListener('click',function(){ go(k); }); });
+  play.addEventListener('click',function(){ on=!on; state(); });
+  var x0=null, fr=hq.querySelector('.hq-frame');
+  fr.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  fr.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(i+(dx<0?1:-1)); x0=null; });
+  new IntersectionObserver(function(es){ vis=es[0].isIntersecting; state(); },{threshold:.3}).observe(hq);
+  state();
+  var way=document.getElementById('way');
+  hq.querySelector('.hq-way').addEventListener('click',function(){ way.showModal(); });
+  way.querySelector('.way-close').addEventListener('click',function(){ way.close(); });
+  way.addEventListener('click',function(e){ if(e.target===way) way.close(); });
+  var cp=way.querySelector('.copy');
+  cp.addEventListener('click',function(){ var txt=way.querySelector('.way-addr span').textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){ cp.textContent='복사됨'; setTimeout(function(){cp.textContent='복사'},1500); },function(){ cp.textContent='복사 안 됨'; }); });
+})();
+/* v6w: 최근 매입 롤링 — 맨 위 항목이 위로 사라지면 큰 카드로 올라감 (예시값) */
+var DEALS=[["명품 시계","롤렉스 서브마리너 데이트",1450],["다이아몬드","1.02캐럿 나석",620],["금","18K 반지 12.4g",98],["브랜드 주얼리","까르띠에 러브 브레이슬릿",520],
+["명품 시계","오메가 씨마스터 300M",390],["금","14K 체인 팔찌 15g",72],["브랜드 주얼리","반클리프 빈티지 알함브라 목걸이",330],["다이아몬드","0.5캐럿 나석",180],
+["명품 시계","롤렉스 데이저스트 36",980],["금","순금 목걸이 18.75g",260],["브랜드 주얼리","티파니 T 와이어 팔찌",140],["명품 시계","까르띠에 산토스 미디엄",620],
+["다이아몬드","0.7캐럿 다이아 반지",260],["금","골드바 37.5g",520],["브랜드 주얼리","불가리 세르펜티 목걸이",290],["명품 시계","파텍필립 아쿠아넛",5400],
+["금","18K 귀걸이 한 짝",41],["브랜드 주얼리","쇼메 조세핀 반지",270],["다이아몬드","1캐럿 다이아 귀걸이 한 쌍",540],["명품 시계","바쉐론 콘스탄틴 오버시즈",3200],
+["금","순금 돌반지 3.75g",52],["브랜드 주얼리","까르띠에 저스트 앵 끌루 반지",180],["명품 시계","오메가 스피드마스터 문워치",560],["다이아몬드","2.01캐럿 나석",2100],
+["금","14K 커플링 2개",63],["브랜드 주얼리","티파니 세팅 반지 0.5캐럿",310],["명품 시계","롤렉스 GMT 마스터 II",1720],["금","순금 열쇠 11.25g",155],
+["브랜드 주얼리","불가리 비제로원 반지",120],["다이아몬드","0.3캐럿 다이아 목걸이",95],["명품 시계","까르띠에 발롱 블루 36mm",480],["브랜드 주얼리","반클리프 스위트 알함브라 귀걸이",160],
+["금","18K 체인 목걸이 9g",70],["명품 시계","롤렉스 데이토나",2850],["브랜드 주얼리","까르띠에 트리니티 반지",110],["다이아몬드","1.5캐럿 다이아 반지",1150],
+["명품 시계","오메가 컨스텔레이션",210],["브랜드 주얼리","불가리 디바스 드림 목걸이",210],["금","24K 순금 팔찌 37.5g",510],["브랜드 주얼리","쇼메 비 마이 러브 반지",130]];
+(function(){
+  var ul=document.querySelector('.deal-list'), top=document.querySelector('.deal-top'); if(!ul||!top) return;
+  var n=DEALS.length, next=0, SHOW=6;
+  function won(v){ return v.toLocaleString('ko-KR'); }
+  function row(d){ var li=document.createElement('li'); li.innerHTML='<span class="phx" aria-hidden="true">사진</span><div><span></span><b></b></div><p class="num"></p>';
+    li.querySelector(':scope>div>span').textContent=d[0]; li.querySelector('b').textContent=d[1]; li.querySelector('p').textContent=won(d[2])+'만원'; return li; }
+  for(; next<SHOW; next++) ul.appendChild(row(DEALS[next]));
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var hold=false; top.parentNode.addEventListener('mouseenter',function(){hold=true}); top.parentNode.addEventListener('mouseleave',function(){hold=false});
+  function setTop(d){ top.classList.add('swap'); setTimeout(function(){
+      top.querySelector('.phx').setAttribute('data-cat',d[0]); top.querySelector('.dtx span').textContent=d[0];
+      top.querySelector('.dtx b').textContent=d[1]; top.querySelector('.dtx strong').innerHTML=won(d[2])+'<small>만원</small>';
+      top.classList.remove('swap'); },350); }
+  setInterval(function(){ if(hold||document.hidden) return;
+    var first=ul.firstElementChild, d=[first.querySelector(':scope>div>span').textContent,first.querySelector('b').textContent,+first.querySelector('p').textContent.replace(/[^0-9]/g,'')];
+    ul.classList.add('go');
+    setTimeout(function(){ ul.classList.remove('go'); ul.removeChild(first); ul.appendChild(row(DEALS[next%n])); next++; setTop(d); },620);
+  },3000);
+})();
+/* v6w: 카톡 진행 연출 — 말풍선이 차례로 올라오고, 단계 번호가 하나씩 파랗게 켜짐 */
+(function(){
+  var chat=document.querySelector('.chat'); if(!chat) return;
+  var ms=[].slice.call(chat.querySelectorAll('.m')), ns=[].slice.call(document.querySelectorAll('.steps .n')), btn=chat.querySelector('.replay'), timers=[];
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var plan=[[.4,'m',0],[1.2,'m',1],[2.6,'m',2],[3.6,'m',3],[5,'m',4],[6.3,'m',5],[7.6,'n',3],[8.6,'n',4],[9.4,'b']];
+  function play(){
+    timers.forEach(clearTimeout); timers=[]; btn.hidden=true;
+    ms.forEach(function(m){ m.classList.remove('on'); }); ns.forEach(function(n){ n.classList.remove('lit'); });
+    plan.forEach(function(s){ timers.push(setTimeout(function(){
+      if(s[1]==='m'){ var m=ms[s[2]]; m.classList.add('on'); var st=m.getAttribute('data-step'); if(st) ns[st-1].classList.add('lit'); }
+      else if(s[1]==='n') ns[s[2]].classList.add('lit');
+      else btn.hidden=false;
+    },s[0]*1000)); });
+  }
+  btn.addEventListener('click',play);
+  new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ o.disconnect(); play(); } },{threshold:.35}).observe(chat);
+})();
 /* v6u: 후기 피드 — 처음 3개를 보여 주고, 화면에 보이는 동안 3.2초마다 다음 후기를 아래에 붙임 */
 (function(){
   var feed=document.querySelector('.feed'); if(!feed) return;
